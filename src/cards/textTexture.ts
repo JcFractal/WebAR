@@ -31,13 +31,13 @@ export function sanitizeCardText(input: Partial<CardText>): CardText {
   };
 }
 
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const paragraphs = text.split('\n');
   const lines: string[] = [];
   for (const para of paragraphs) {
     const words = para.split(/\s+/).filter(Boolean);
     if (words.length === 0) {
-      if (lines.length < maxLines) lines.push('');
+      lines.push('');
       continue;
     }
     let current = words[0];
@@ -48,13 +48,11 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
       } else {
         lines.push(current);
         current = words[i];
-        if (lines.length >= maxLines) break;
       }
     }
-    if (lines.length < maxLines) lines.push(current);
-    if (lines.length >= maxLines) break;
+    lines.push(current);
   }
-  return lines.slice(0, maxLines);
+  return lines;
 }
 
 /**
@@ -112,19 +110,28 @@ export function renderCardTextCanvas(text: CardText, canvas?: HTMLCanvasElement)
   ctx.fillStyle = '#5c142a';
   ctx.font = 'italic 700 56px Georgia, "Times New Roman", serif';
   const recipientLine = `Dearest ${text.recipient},`;
-  const recLines = wrapLines(ctx, recipientLine, size - 180, 2);
+  const recLines = wrapLines(ctx, recipientLine, size - 180).slice(0, 2);
   let y = 236;
   for (const line of recLines) {
     ctx.fillText(line, size / 2, y);
     y += 66;
   }
 
-  // Message body
+  // Message body: auto-step font size down so all lines up to CARD_TEXT_LIMITS.message fit cleanly
   ctx.fillStyle = '#2d1c1e';
-  ctx.font = '400 42px Georgia, "Times New Roman", serif';
-  const bodyLines = wrapLines(ctx, text.message, size - 190, 8);
-  const lineHeight = 58;
-  const bodyTop = Math.max(y + 42, 380);
+  const bodyTop = Math.max(y + 32, 368);
+  const bodyBottom = size - 210;
+  const availableHeight = bodyBottom - bodyTop;
+  let fontSize = 42;
+  let lineHeight = 56;
+  let bodyLines: string[] = [];
+  while (fontSize >= 22) {
+    ctx.font = `400 ${fontSize}px Georgia, "Times New Roman", serif`;
+    lineHeight = Math.round(fontSize * 1.34);
+    bodyLines = wrapLines(ctx, text.message, size - 190);
+    if (bodyLines.length * lineHeight <= availableHeight) break;
+    fontSize -= 4;
+  }
   bodyLines.forEach((line, idx) => {
     ctx.fillText(line, size / 2, bodyTop + idx * lineHeight);
   });
@@ -132,8 +139,8 @@ export function renderCardTextCanvas(text: CardText, canvas?: HTMLCanvasElement)
   // Sender sign-off
   ctx.fillStyle = '#8b1e3f';
   ctx.font = 'italic 600 46px Georgia, "Times New Roman", serif';
-  const senderLines = wrapLines(ctx, `— ${text.sender}`, size - 200, 2);
-  const footerY = size - 165;
+  const senderLines = wrapLines(ctx, `— ${text.sender}`, size - 200).slice(0, 2);
+  const footerY = size - 155;
   senderLines.forEach((line, idx) => {
     ctx.fillText(line, size / 2, footerY + idx * 54);
   });

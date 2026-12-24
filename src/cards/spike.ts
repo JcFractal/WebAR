@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { ArPlacement, isArSupported } from '../xr/ar';
 import { applyStageFlag, createXrRenderer, overlayRootFor, readXrTestFlags } from '../xr/options';
-import { exportSceneToGlb, findTextSurfaceMesh, inspectScene, loadGlbFile, type SceneReport } from './glb';
+import { exportSceneToGlb, findTextSurfaceMeshes, inspectScene, loadGlbFile, type SceneReport } from './glb';
 import { buildPlaceholderLoveLetter, PLACEHOLDER_FPS, TEXT_SURFACE_NAMES } from './placeholder';
 import { CARD_TEXT_LIMITS, createCardTextTexture, DEFAULT_CARD_TEXT, sanitizeCardText, type CardText, type CardTextHandle } from './textTexture';
 import { detectQuickLookSupport, exportAnimatedUsdz, QUICK_LOOK_PIXEL, uploadUsdzToHttpsRelay } from './usdz';
@@ -375,13 +375,13 @@ export function showCardSpike(app: HTMLElement): () => void {
     activeIsCustomGlb = isCustomGlb;
 
     // Match flipY to glTF V-down UVs for imported GLBs vs V-up for procedural Three.js PlaneGeometry
-    const matchedTextMesh = findTextSurfaceMesh(nextRoot);
-    textHandle.texture.flipY = !(isCustomGlb && matchedTextMesh !== null);
+    const matchedTextMeshes = findTextSurfaceMeshes(nextRoot);
+    textHandle.texture.flipY = !(isCustomGlb && matchedTextMeshes.length > 0);
     textHandle.texture.needsUpdate = true;
 
-    if (matchedTextMesh) {
+    if (matchedTextMeshes.length > 0) {
       const mat = new THREE.MeshStandardMaterial({ map: textHandle.texture, roughness: 0.82, metalness: 0.02 });
-      matchedTextMesh.material = mat;
+      for (const mesh of matchedTextMeshes) mesh.material = mat;
     }
 
     anchor.add(nextRoot);
@@ -539,7 +539,8 @@ export function showCardSpike(app: HTMLElement): () => void {
 
   dlGlbBtn.addEventListener('click', async () => {
     dlGlbBtn.disabled = true;
-    const sample = buildPlaceholderLoveLetter(textHandle.texture);
+    const exportText = createCardTextTexture(cardText, true);
+    const sample = buildPlaceholderLoveLetter(exportText.texture);
     try {
       const blob = await exportSceneToGlb(sample.root, sample.clips);
       const url = URL.createObjectURL(blob);
@@ -551,7 +552,8 @@ export function showCardSpike(app: HTMLElement): () => void {
     } catch (err) {
       setStatus(`GLB export failed: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
-      disposeObjectTree(sample.root, textHandle.texture);
+      disposeObjectTree(sample.root);
+      exportText.dispose();
       dlGlbBtn.disabled = false;
     }
   });

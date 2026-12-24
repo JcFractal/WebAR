@@ -14,6 +14,29 @@ function devApi(): Plugin {
         response.headers.forEach((v, k) => res.setHeader(k, v));
         res.end(await response.text());
       });
+      server.middlewares.use('/api/usdz-relay', async (req, res) => {
+        const mod = (await server.ssrLoadModule('/api/usdz-relay.ts')) as {
+          GET: (r: Request) => Promise<Response>;
+          POST: (r: Request) => Promise<Response>;
+        };
+        const method = (req.method ?? 'GET').toUpperCase();
+        const url = `http://localhost/api/usdz-relay${req.url ?? ''}`;
+        const headers = new Headers();
+        for (const [k, v] of Object.entries(req.headers)) {
+          if (typeof v === 'string') headers.set(k, v);
+        }
+        let body: Uint8Array | undefined;
+        if (method === 'POST') {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          body = new Uint8Array(Buffer.concat(chunks));
+        }
+        const request = new Request(url, { method, headers, body: body ? (body.buffer as ArrayBuffer) : undefined });
+        const response = method === 'POST' ? await mod.POST(request) : await mod.GET(request);
+        res.statusCode = response.status;
+        response.headers.forEach((v, k) => res.setHeader(k, v));
+        res.end(Buffer.from(await response.arrayBuffer()));
+      });
     },
   };
 }

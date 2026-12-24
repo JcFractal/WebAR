@@ -1,0 +1,169 @@
+import * as THREE from 'three';
+
+export interface CardText {
+  recipient: string;
+  message: string;
+  sender: string;
+}
+
+export const DEFAULT_CARD_TEXT: CardText = {
+  recipient: 'My Love',
+  message: 'Every moment with you blooms brighter than the last. Happy Valentine’s Day.',
+  sender: 'Forever yours',
+};
+
+export const CARD_TEXT_LIMITS = {
+  recipient: 60,
+  message: 280,
+  sender: 60,
+} as const;
+
+export function sanitizeCardText(input: Partial<CardText>): CardText {
+  const clean = (v: unknown, max: number, fallback: string): string => {
+    if (typeof v !== 'string') return fallback;
+    const trimmed = v.replace(/\r\n?/g, '\n').trim();
+    return trimmed ? trimmed.slice(0, max) : fallback;
+  };
+  return {
+    recipient: clean(input.recipient, CARD_TEXT_LIMITS.recipient, DEFAULT_CARD_TEXT.recipient),
+    message: clean(input.message, CARD_TEXT_LIMITS.message, DEFAULT_CARD_TEXT.message),
+    sender: clean(input.sender, CARD_TEXT_LIMITS.sender, DEFAULT_CARD_TEXT.sender),
+  };
+}
+
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
+  const paragraphs = text.split('\n');
+  const lines: string[] = [];
+  for (const para of paragraphs) {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      if (lines.length < maxLines) lines.push('');
+      continue;
+    }
+    let current = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const candidate = `${current} ${words[i]}`;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate;
+      } else {
+        lines.push(current);
+        current = words[i];
+        if (lines.length >= maxLines) break;
+      }
+    }
+    if (lines.length < maxLines) lines.push(current);
+    if (lines.length >= maxLines) break;
+  }
+  return lines.slice(0, maxLines);
+}
+
+/**
+ * Renders personalized greeting text onto a 1024x1024 parchment card canvas.
+ * Shared by Three.js (browser + Android WebXR) and USDZExporter (iPhone Quick Look).
+ */
+export function renderCardTextCanvas(text: CardText, canvas?: HTMLCanvasElement): HTMLCanvasElement {
+  const el = canvas ?? document.createElement('canvas');
+  const size = 1024;
+  if (el.width !== size) el.width = size;
+  if (el.height !== size) el.height = size;
+  const ctx = el.getContext('2d');
+  if (!ctx) return el;
+
+  // Warm handmade paper base
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#fcf7ee');
+  grad.addColorStop(0.5, '#f6ecdc');
+  grad.addColorStop(1, '#efe0c8');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle paper grain speckles (deterministic)
+  ctx.fillStyle = 'rgba(130, 95, 65, 0.035)';
+  for (let i = 0; i < 420; i++) {
+    const x = (i * 197 + 43) % size;
+    const y = (i * 313 + 71) % size;
+    const r = (i % 3) + 1;
+    ctx.fillRect(x, y, r, r);
+  }
+
+  // Outer & inner foil-gold border
+  ctx.strokeStyle = '#c59b43';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(42, 42, size - 84, size - 84);
+  ctx.strokeStyle = 'rgba(197, 155, 67, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(58, 58, size - 116, size - 116);
+
+  // Header ornament
+  ctx.fillStyle = '#8b1e3f';
+  ctx.font = '600 28px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('THE LOVE LETTER', size / 2, 118);
+
+  ctx.strokeStyle = '#c59b43';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(size / 2 - 140, 148);
+  ctx.lineTo(size / 2 + 140, 148);
+  ctx.stroke();
+
+  // Recipient salutation
+  ctx.fillStyle = '#5c142a';
+  ctx.font = 'italic 700 56px Georgia, "Times New Roman", serif';
+  const recipientLine = `Dearest ${text.recipient},`;
+  const recLines = wrapLines(ctx, recipientLine, size - 180, 2);
+  let y = 236;
+  for (const line of recLines) {
+    ctx.fillText(line, size / 2, y);
+    y += 66;
+  }
+
+  // Message body
+  ctx.fillStyle = '#2d1c1e';
+  ctx.font = '400 42px Georgia, "Times New Roman", serif';
+  const bodyLines = wrapLines(ctx, text.message, size - 190, 8);
+  const lineHeight = 58;
+  const bodyTop = Math.max(y + 42, 380);
+  bodyLines.forEach((line, idx) => {
+    ctx.fillText(line, size / 2, bodyTop + idx * lineHeight);
+  });
+
+  // Sender sign-off
+  ctx.fillStyle = '#8b1e3f';
+  ctx.font = 'italic 600 46px Georgia, "Times New Roman", serif';
+  const senderLines = wrapLines(ctx, `— ${text.sender}`, size - 200, 2);
+  const footerY = size - 165;
+  senderLines.forEach((line, idx) => {
+    ctx.fillText(line, size / 2, footerY + idx * 54);
+  });
+
+  return el;
+}
+
+export interface CardTextHandle {
+  canvas: HTMLCanvasElement;
+  texture: THREE.CanvasTexture;
+  update: (next: CardText) => void;
+  dispose: () => void;
+}
+
+export function createCardTextTexture(initial: CardText, flipY = true): CardTextHandle {
+  const canvas = renderCardTextCanvas(initial);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.flipY = flipY;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return {
+    canvas,
+    texture,
+    update(next: CardText) {
+      renderCardTextCanvas(next, canvas);
+      texture.needsUpdate = true;
+    },
+    dispose() {
+      texture.dispose();
+    },
+  };
+}

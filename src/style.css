@@ -213,3 +213,28 @@ html.ar-active.ar-stage-visible .stage { visibility: visible; }
 [hidden] { display: none !important; }
 .creator-edit { margin-top: 0.5rem; }
 .creator-edit summary { cursor: pointer; color: var(--muted); }
+
+/* Animated card technical prototype (?card-spike) */
+.spike-hud { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; z-index: 4; display: grid; gap: 0.5rem; pointer-events: none; max-height: calc(100vh - 5rem); }
+.spike-hud > * { pointer-events: auto; }
+.spike-status { margin: 0; padding: 0.45rem 0.7rem; border-radius: 0.55rem; background: #0c0b14d9; border: 1px solid #ffffff1c; font-size: 0.85rem; color: #f3ecdf; backdrop-filter: blur(8px); }
+.spike-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.spike-bar .button { margin-top: 0; padding: 0.55rem 0.85rem; font-size: 0.88rem; }
+.button-gold { background: #c59b43; color: #161108; border-color: #e4c274; font-weight: 600; }
+.button[aria-disabled='true'] { opacity: 0.55; pointer-events: none; }
+.ar-pixel { width: 1px; height: 1px; position: absolute; opacity: 0; pointer-events: none; }
+.spike-time { margin-left: auto; padding: 0.3rem 0.55rem; border-radius: 0.4rem; background: #0c0b14cc; font: 12px/1.2 ui-monospace, monospace; color: #e8d9b5; }
+.spike-drawer { background: #0d0c16e6; border: 1px solid #ffffff22; border-radius: 0.75rem; padding: 0.55rem 0.75rem; backdrop-filter: blur(10px); max-height: 46vh; overflow-y: auto; }
+.spike-drawer-summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #f0dfb8; }
+.spike-drawer-body { display: grid; gap: 0.9rem; margin-top: 0.75rem; }
+@media (min-width: 860px) { .spike-drawer-body { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.spike-section { display: grid; gap: 0.45rem; align-content: start; min-width: 0; }
+.spike-heading { margin: 0; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #c59b43; }
+.spike-field { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+.spike-field input, .spike-field textarea { font: inherit; font-size: 16px; padding: 0.45rem 0.55rem; border-radius: 0.4rem; border: 1px solid #ffffff2c; background: #161524; color: #fff; box-sizing: border-box; width: 100%; }
+.spike-file { font-size: 0.85rem; max-width: 100%; }
+.spike-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; justify-content: space-between; }
+.spike-row .button { margin-top: 0; padding: 0.4rem 0.65rem; font-size: 0.8rem; }
+.spike-check { display: flex; gap: 0.45rem; align-items: center; font-size: 0.8rem; color: var(--muted); }
+.spike-note { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+.spike-diag { margin: 0; padding: 0.55rem; border-radius: 0.45rem; background: #07070c; border: 1px solid #ffffff1a; font: 11px/1.4 ui-monospace, monospace; color: #9cefd7; white-space: pre-wrap; word-break: break-word; max-height: 14rem; overflow-y: auto; }

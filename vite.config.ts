@@ -27,8 +27,20 @@ function devApi(): Plugin {
         }
         let body: Uint8Array | undefined;
         if (method === 'POST') {
+          const maxBytes = 4 * 1024 * 1024;
           const chunks: Buffer[] = [];
-          for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          let received = 0;
+          for await (const chunk of req) {
+            const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+            received += buf.byteLength;
+            if (received > maxBytes) {
+              res.statusCode = 413;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ error: 'too-large', message: `USDZ exceeds the ${maxBytes} byte HTTPS relay limit.` }));
+              return;
+            }
+            chunks.push(buf);
+          }
           body = new Uint8Array(Buffer.concat(chunks));
         }
         const request = new Request(url, { method, headers, body: body ? (body.buffer as ArrayBuffer) : undefined });

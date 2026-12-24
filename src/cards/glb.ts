@@ -32,21 +32,31 @@ export interface LoadedGlb {
 
 const SUPPORTED_PROPS = new Set(['position', 'quaternion', 'scale']);
 
-export function findTextSurfaceMesh(root: THREE.Object3D): THREE.Mesh | null {
-  let found: THREE.Mesh | null = null;
+export function findTextSurfaceMeshes(root: THREE.Object3D): THREE.Mesh[] {
+  const meshes: THREE.Mesh[] = [];
+  const seen = new Set<THREE.Mesh>();
   const targets = new Set<string>(TEXT_SURFACE_NAMES.map((n) => n.toLowerCase()));
   root.traverse((obj) => {
-    if (found) return;
     if (!targets.has(obj.name.toLowerCase())) return;
     if (obj instanceof THREE.Mesh) {
-      found = obj;
+      if (!seen.has(obj)) {
+        seen.add(obj);
+        meshes.push(obj);
+      }
     } else {
       obj.traverse((child) => {
-        if (!found && child instanceof THREE.Mesh) found = child;
+        if (child instanceof THREE.Mesh && !seen.has(child)) {
+          seen.add(child);
+          meshes.push(child);
+        }
       });
     }
   });
-  return found;
+  return meshes;
+}
+
+export function findTextSurfaceMesh(root: THREE.Object3D): THREE.Mesh | null {
+  return findTextSurfaceMeshes(root)[0] ?? null;
 }
 
 /**

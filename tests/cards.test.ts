@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPlaceholderLoveLetter } from '../src/cards/placeholder.ts';
-import { inspectScene, findTextSurfaceMesh } from '../src/cards/glb.ts';
+import { inspectScene, findTextSurfaceMesh, findTextSurfaceMeshes } from '../src/cards/glb.ts';
 import { sanitizeCardText, DEFAULT_CARD_TEXT, CARD_TEXT_LIMITS } from '../src/cards/textTexture.ts';
 import { normalizeClipsForUsdz } from '../src/cards/usdz.ts';
 import { GET as relayGet, POST as relayPost } from '../api/usdz-relay.ts';
@@ -101,15 +101,18 @@ test('api/usdz-relay stores and serves valid ZIP/USDZ payloads and rejects inval
   assert.equal(miss.status, 404);
 });
 
-test('findTextSurfaceMesh matches a multi-material Group named LetterTextSurface', () => {
+test('findTextSurfaceMeshes matches all primitives in a multi-material Group named LetterTextSurface', () => {
   const root = new THREE.Group();
   const group = new THREE.Group();
   group.name = 'LetterTextSurface';
-  const childMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshStandardMaterial());
-  childMesh.name = 'LetterTextSurface_1';
-  group.add(childMesh);
+  const child1 = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshStandardMaterial());
+  child1.name = 'LetterTextSurface_1';
+  const child2 = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshStandardMaterial());
+  child2.name = 'LetterTextSurface_2';
+  group.add(child1, child2);
   root.add(group);
-  assert.equal(findTextSurfaceMesh(root), childMesh);
+  assert.deepEqual(findTextSurfaceMeshes(root), [child1, child2]);
+  assert.equal(findTextSurfaceMesh(root), child1);
 });
 
 test('normalizeClipsForUsdz resamples non-linear tracks into 1:1 linear tracks', () => {

@@ -133,6 +133,14 @@ const greeting = params.get('g');
 if (greeting !== null) {
   app.replaceChildren(el('main', 'page', 'Loading greeting…'));
   void import('./greetings/recipient').then((m) => m.showGreeting(app, greeting.trim(), showGreetingError));
+} else if (params.has('card-spike')) {
+  void import('./cards/spike').then((m) => {
+    const dispose = m.showCardSpike(app);
+    window.addEventListener('pagehide', dispose, { once: true });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) window.location.reload();
+    });
+  });
 } else if (params.has('create')) {
   void import('./greetings/creator').then((m) => m.showCreator(app));
 } else if (exp === null) {

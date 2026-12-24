@@ -36,8 +36,15 @@ export function findTextSurfaceMesh(root: THREE.Object3D): THREE.Mesh | null {
   let found: THREE.Mesh | null = null;
   const targets = new Set<string>(TEXT_SURFACE_NAMES.map((n) => n.toLowerCase()));
   root.traverse((obj) => {
-    if (found || !(obj instanceof THREE.Mesh)) return;
-    if (targets.has(obj.name.toLowerCase())) found = obj;
+    if (found) return;
+    if (!targets.has(obj.name.toLowerCase())) return;
+    if (obj instanceof THREE.Mesh) {
+      found = obj;
+    } else {
+      obj.traverse((child) => {
+        if (!found && child instanceof THREE.Mesh) found = child;
+      });
+    }
   });
   return found;
 }
@@ -144,11 +151,11 @@ export function inspectScene(root: THREE.Object3D, clips: THREE.AnimationClip[])
   };
 }
 
-/** Loads a local .glb/.gltf file via GLTFLoader without uploading it anywhere. */
+/** Loads a local self-contained .glb file via GLTFLoader without uploading it anywhere. */
 export async function loadGlbFile(file: File): Promise<LoadedGlb> {
   const ext = file.name.toLowerCase();
-  if (!ext.endsWith('.glb') && !ext.endsWith('.gltf')) {
-    throw new Error('Please choose a .glb (recommended) or .gltf file.');
+  if (!ext.endsWith('.glb')) {
+    throw new Error('Please choose a self-contained .glb file (separate .gltf + .bin files cannot be loaded from a single-file picker).');
   }
   const url = URL.createObjectURL(file);
   const loader = new GLTFLoader();

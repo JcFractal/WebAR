@@ -224,7 +224,7 @@ export function showCardSpike(app: HTMLElement): () => void {
 
   const fileInput = document.createElement('input');
   fileInput.type = 'file';
-  fileInput.accept = '.glb,.gltf,model/gltf-binary,model/gltf+json';
+  fileInput.accept = '.glb,model/gltf-binary';
   fileInput.className = 'spike-file';
 
   const glbActions = el('div', 'spike-row');
@@ -538,19 +538,20 @@ export function showCardSpike(app: HTMLElement): () => void {
   resetPlaceholderBtn.addEventListener('click', () => loadPlaceholder());
 
   dlGlbBtn.addEventListener('click', async () => {
-    if (!activeContent) return;
     dlGlbBtn.disabled = true;
+    const sample = buildPlaceholderLoveLetter(textHandle.texture);
     try {
-      const blob = await exportSceneToGlb(activeContent, activeClips);
+      const blob = await exportSceneToGlb(sample.root, sample.clips);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${activeAssetName.replace(/\.glb$/i, '')}.glb`;
+      a.download = 'placeholder-love-letter.glb';
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch (err) {
       setStatus(`GLB export failed: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
+      disposeObjectTree(sample.root, textHandle.texture);
       dlGlbBtn.disabled = false;
     }
   });

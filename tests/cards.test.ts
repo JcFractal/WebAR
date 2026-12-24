@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { buildPlaceholderLoveLetter } from '../src/cards/placeholder.ts';
 import { inspectScene, findTextSurfaceMesh } from '../src/cards/glb.ts';
 import { sanitizeCardText, DEFAULT_CARD_TEXT, CARD_TEXT_LIMITS } from '../src/cards/textTexture.ts';
+import { normalizeClipsForUsdz } from '../src/cards/usdz.ts';
 import { GET as relayGet, POST as relayPost } from '../api/usdz-relay.ts';
 import * as THREE from 'three';
 
@@ -98,4 +99,29 @@ test('api/usdz-relay stores and serves valid ZIP/USDZ payloads and rejects inval
   // Unknown id returns 404
   const miss = await relayGet(new Request('http://localhost/api/usdz-relay?id=0123456789abcdef01234567'));
   assert.equal(miss.status, 404);
+});
+
+test('findTextSurfaceMesh matches a multi-material Group named LetterTextSurface', () => {
+  const root = new THREE.Group();
+  const group = new THREE.Group();
+  group.name = 'LetterTextSurface';
+  const childMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshStandardMaterial());
+  childMesh.name = 'LetterTextSurface_1';
+  group.add(childMesh);
+  root.add(group);
+  assert.equal(findTextSurfaceMesh(root), childMesh);
+});
+
+test('normalizeClipsForUsdz resamples non-linear tracks into 1:1 linear tracks', () => {
+  const smooth = new THREE.VectorKeyframeTrack(
+    'ButterflyRoot.position',
+    [0, 1],
+    [0, 0, 0, 1, 2, 3],
+    THREE.InterpolateSmooth,
+  );
+  const [out] = normalizeClipsForUsdz([new THREE.AnimationClip('Test', 1, [smooth])], 10);
+  const resampled = out.tracks[0];
+  assert.equal(resampled.getInterpolation(), THREE.InterpolateLinear);
+  assert.equal(resampled.values.length, resampled.times.length * 3);
+  assert.ok(resampled.times.length >= 11);
 });

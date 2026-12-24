@@ -36,6 +36,44 @@ export function detectQuickLookSupport(ua = navigator.userAgent): QuickLookSuppo
 }
 
 /**
+ * Resamples cubic-spline (or otherwise non-1:1) KeyframeTracks into plain linear tracks before
+ * passing them to USDZExporter, which assumes `values.length === times.length * stride`.
+ */
+export function normalizeClipsForUsdz(clips: THREE.AnimationClip[], fps = 30): THREE.AnimationClip[] {
+  return clips.map((clip) => {
+    const outTracks = clip.tracks.map((track) => {
+      const binding = THREE.PropertyBinding.parseTrackName(track.name);
+      const prop = binding.propertyName;
+      if (prop !== 'position' && prop !== 'quaternion' && prop !== 'scale') return track;
+      const stride = prop === 'quaternion' ? 4 : 3;
+      const isLinear1To1 =
+        track.values.length === track.times.length * stride &&
+        track.getInterpolation() === THREE.InterpolateLinear;
+      if (isLinear1To1) return track;
+
+      const tStart = track.times[0] ?? 0;
+      const tEnd = track.times[track.times.length - 1] ?? clip.duration;
+      const steps = Math.max(2, Math.ceil(Math.max(0, tEnd - tStart) * fps));
+      const times: number[] = [];
+      const values: number[] = [];
+      const interpolant = (
+        track as THREE.KeyframeTrack & { createInterpolant(result?: Float32Array): THREE.Interpolant }
+      ).createInterpolant(new Float32Array(stride));
+      for (let i = 0; i <= steps; i++) {
+        const t = i === steps ? tEnd : tStart + ((tEnd - tStart) * i) / steps;
+        times.push(Number(t.toFixed(4)));
+        const sample = interpolant.evaluate(t) as ArrayLike<number>;
+        for (let j = 0; j < stride; j++) values.push(sample[j]);
+      }
+      return prop === 'quaternion'
+        ? new THREE.QuaternionKeyframeTrack(track.name, times, values)
+        : new THREE.VectorKeyframeTrack(track.name, times, values);
+    });
+    return new THREE.AnimationClip(clip.name, clip.duration, outTracks);
+  });
+}
+
+/**
  * Exports a Three.js Object3D + AnimationClips to a Quick Look-compatible animated USDZ Blob.
  * Runs 100% client-side in the browser.
  */
@@ -46,6 +84,7 @@ export async function exportAnimatedUsdz(
 ): Promise<UsdzExportResult> {
   const started = performance.now();
   root.updateMatrixWorld(true);
+  const normalizedClips = normalizeClipsForUsdz(clips, fps);
   const exporter = new USDZExporter();
   const arrayBuffer = await exporter.parseAsync(root, {
     ar: {
@@ -56,7 +95,7 @@ export async function exportAnimatedUsdz(
     onlyVisible: true,
     quickLookCompatible: true,
     maxTextureSize: 1024,
-    animations: clips,
+    animations: normalizedClips,
     animationFrameRate: fps,
   });
   const blob = new Blob([arrayBuffer], { type: 'model/vnd.usdz+zip' });

@@ -117,7 +117,7 @@ export function renderCardTextCanvas(text: CardText, canvas?: HTMLCanvasElement)
     y += 66;
   }
 
-  // Message body: auto-step font size down so all lines up to CARD_TEXT_LIMITS.message fit cleanly
+  // Message body: auto-step font size down so all lines fit cleanly above the signature
   ctx.fillStyle = '#2d1c1e';
   const bodyTop = Math.max(y + 32, 368);
   const bodyBottom = size - 210;
@@ -125,14 +125,21 @@ export function renderCardTextCanvas(text: CardText, canvas?: HTMLCanvasElement)
   let fontSize = 42;
   let lineHeight = 56;
   let bodyLines: string[] = [];
-  while (fontSize >= 22) {
+  while (fontSize >= 14) {
     ctx.font = `400 ${fontSize}px Georgia, "Times New Roman", serif`;
     lineHeight = Math.round(fontSize * 1.34);
     bodyLines = wrapLines(ctx, text.message, size - 190);
     if (bodyLines.length * lineHeight <= availableHeight) break;
-    fontSize -= 4;
+    fontSize -= 2;
   }
-  bodyLines.forEach((line, idx) => {
+  const maxLines = Math.max(1, Math.floor(availableHeight / lineHeight));
+  const clipped = bodyLines.length > maxLines;
+  const visibleLines = clipped ? bodyLines.slice(0, maxLines) : bodyLines;
+  if (clipped) {
+    const last = visibleLines[visibleLines.length - 1];
+    visibleLines[visibleLines.length - 1] = last.endsWith('…') ? last : `${last.replace(/\s+$/, '')}…`;
+  }
+  visibleLines.forEach((line, idx) => {
     ctx.fillText(line, size / 2, bodyTop + idx * lineHeight);
   });
 

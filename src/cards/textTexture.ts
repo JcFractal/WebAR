@@ -31,6 +31,18 @@ export function sanitizeCardText(input: Partial<CardText>): CardText {
   };
 }
 
+const graphemeSegmenter =
+  typeof Intl !== 'undefined' && 'Segmenter' in Intl
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : null;
+
+function splitGraphemes(token: string): string[] {
+  if (graphemeSegmenter) {
+    return Array.from(graphemeSegmenter.segment(token), (s) => s.segment);
+  }
+  return Array.from(token);
+}
+
 function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const paragraphs = text.split('\n');
   const lines: string[] = [];
@@ -45,9 +57,9 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
       if (ctx.measureText(candidate).width <= maxWidth) return candidate;
       if (current) lines.push(current);
       if (ctx.measureText(token).width <= maxWidth) return token;
-      // Break unspaced/long tokens (e.g. CJK or long strings) by character so nothing overflows horizontally.
+      // Break unspaced/long tokens (e.g. CJK, Thai, emoji, or long strings) by grapheme cluster so combining marks never split.
       let chunk = '';
-      for (const ch of Array.from(token)) {
+      for (const ch of splitGraphemes(token)) {
         const next = chunk + ch;
         if (chunk && ctx.measureText(next).width > maxWidth) {
           lines.push(chunk);

@@ -14,7 +14,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, t
 
 function galleryUrl(): string {
   const url = new URL(window.location.href);
-  url.search = '';
+  url.search = '?studio';
   url.hash = '';
   return url.toString();
 }
@@ -151,11 +151,13 @@ if (greeting !== null) {
   void showExperience(exp.trim());
 } else if (params.has('open')) {
   const slug = (params.get('open') ?? '').trim();
-  const data = params.get('d');
+  const hashData = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('d');
+  const data = hashData ?? params.get('d');
   void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomRecipientFromParams(app, slug, data)));
 } else if (params.has('share')) {
   const slug = (params.get('share') ?? '').trim();
-  const data = params.get('d');
+  const hashData = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('d');
+  const data = hashData ?? params.get('d');
   void import('./wishroom/app').then((m) => void m.showWishroomShare(app, slug, data));
 } else if (params.has('personalize')) {
   const id = (params.get('personalize') ?? 'love-letter').trim();

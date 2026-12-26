@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="The Love Letter illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf7f1"/>
+      <stop offset="100%" stop-color="#efe3d6"/>
+    </linearGradient>
+    <linearGradient id="burg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c1d38"/>
+      <stop offset="100%" stop-color="#530f22"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5cb8d"/>
+      <stop offset="50%" stop-color="#c59c48"/>
+      <stop offset="100%" stop-color="#9b742c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#c5a059" stroke-opacity="0.38" stroke-width="1.5"/>
+  <!-- Rising ivory letter -->
+  <rect x="235" y="108" width="330" height="260" rx="4" fill="#fffdf8" stroke="#d8c3a5" stroke-width="2"/>
+  <rect x="251" y="124" width="298" height="228" fill="none" stroke="#c5a059" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="315" y1="184" x2="485" y2="184" stroke="#6b162e" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="295" y1="222" x2="505" y2="222" stroke="#5e4b4e" stroke-opacity="0.28" stroke-width="1.5"/>
+  <line x1="325" y1="252" x2="475" y2="252" stroke="#5e4b4e" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Envelope body -->
+  <rect x="190" y="255" width="420" height="235" rx="6" fill="url(#burg)"/>
+  <polygon points="190,255 400,388 610,255" fill="#8b2240" opacity="0.9"/>
+  <polygon points="190,490 400,362 610,490" fill="#4a0d1e" opacity="0.55"/>
+  <!-- Wax seal -->
+  <circle cx="400" cy="378" r="34" fill="url(#gold)"/>
+  <circle cx="400" cy="378" r="26" fill="none" stroke="#fff6df" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="400" y="387" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#521023">W</text>
+  <!-- Origami butterfly -->
+  <g transform="translate(565 155) rotate(-14)">
+    <polygon points="0,0 -52,-32 -36,16" fill="#7a1b36"/>
+    <polygon points="0,0 52,-32 36,16" fill="#922646"/>
+    <polygon points="0,6 -36,36 -10,26" fill="#c5a059" opacity="0.85"/>
+    <polygon points="0,6 36,36 10,26" fill="#d9b976" opacity="0.85"/>
+  </g>
+  <!-- Gold shimmer specks -->
+  <circle cx="206" cy="166" r="4" fill="#c5a059" opacity="0.7"/>
+  <circle cx="628" cy="212" r="3.5" fill="#c5a059" opacity="0.65"/>
+  <circle cx="242" cy="126" r="2.5" fill="#c5a059" opacity="0.55"/>
+  <circle cx="518" cy="108" r="3" fill="#c5a059" opacity="0.65"/>
+</svg>

@@ -35,6 +35,10 @@ export interface GreetingRow {
 export interface PublishedGreeting {
   slug: string;
   title: string;
+  greeting_type?: 'video' | 'animated_card';
+  template_id?: string;
+  scene_variant?: 'standard' | 'grand';
+  card_payload?: { recipient?: string; message?: string; sender?: string };
   video_path: string;
   video_format: string;
   video_mime: string;
@@ -133,8 +137,8 @@ export class GreetingUnavailable extends Error {}
 export async function loadForPlayback(slug: string): Promise<{ greeting: PublishedGreeting; videoUrl: string; draft: boolean }> {
   const res = await fetch(`${import.meta.env.BASE_URL}api/greeting?g=${encodeURIComponent(slug)}`, { cache: 'no-store' });
   if (res.ok) {
-    const body = (await res.json()) as PublishedGreeting & { video_url: string };
-    return { greeting: body, videoUrl: body.video_url, draft: false };
+    const body = (await res.json()) as PublishedGreeting & { video_url?: string };
+    return { greeting: body, videoUrl: body.video_url ?? '', draft: false };
   }
   if (res.status !== 404) {
     throw new GreetingUnavailable(res.status === 503 ? SERVICE_MISSING : `The greeting service did not respond correctly (HTTP ${res.status}). Try again shortly.`);

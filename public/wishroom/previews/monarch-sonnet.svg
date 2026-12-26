@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="The Monarch Sonnet illustration">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf6f0"/>
+      <stop offset="100%" stop-color="#eee2dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#c5a059" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M190,415 C280,260 520,260 610,415" fill="none" stroke="#c5a059" stroke-dasharray="4 6" stroke-width="1.5" opacity="0.7"/>
+  <g transform="translate(310 245) rotate(-18)">
+    <polygon points="0,0 -74,-44 -50,24" fill="#6b162e"/>
+    <polygon points="0,0 74,-44 50,24" fill="#8b2240"/>
+    <polygon points="0,8 -48,48 -14,34" fill="#c5a059"/>
+    <polygon points="0,8 48,48 14,34" fill="#dfc388"/>
+  </g>
+  <g transform="translate(505 290) rotate(14) scale(0.82)">
+    <polygon points="0,0 -74,-44 -50,24" fill="#7c1d38"/>
+    <polygon points="0,0 74,-44 50,24" fill="#9a2b4b"/>
+    <polygon points="0,8 -48,48 -14,34" fill="#d9b1b4"/>
+    <polygon points="0,8 48,48 14,34" fill="#e6c6c8"/>
+  </g>
+</svg>

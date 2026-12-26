@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "template": {
+    "id": "love-letter",
+    "name": "The Love Letter",
+    "subtitle": "Handcrafted paper envelope, blooming origami rose & burgundy monarch",
+    "description": "A dimensional burgundy stationery envelope sealed in champagne gold unfolds in your space to reveal your personal note, a blooming paper rose, and a fluttering monarch butterfly.",
+    "occasion": "valentines",
+    "collection": "Paper Magic",
+    "status": "preview-ready",
+    "previewImage": "/wishroom/previews/love-letter.svg",
+    "previewAccent": "#6b162e",
+    "textSurfaceName": "LetterTextSurface",
+    "defaultText": {
+      "recipient": "My Love",
+      "message": "Every moment with you blooms brighter than the last. Happy Valentine’s Day.",
+      "sender": "Forever yours"
+    },
+    "highlights": [
+      "Dimensional burgundy envelope with champagne-gold wax seal",
+      "One-shot opening & blooming rose that settles into a steady, readable letter",
+      "Independently fluttering origami butterfly & shimmering gold accents",
+      "Works on desktop, Android AR, and iPhone AR with no app required"
+    ],
+    "variants": {
+      "standard": {
+        "id": "standard",
+        "label": "Standard",
+        "summary": "Modular Antigravity assembly example: burgundy envelope + origami rose + burgundy monarch.",
+        "rootScale": 1.0,
+        "assemblyMode": "modular",
+        "assets": [
+          {
+            "id": "envelope",
+            "label": "Burgundy Envelope & Letter",
+            "glbUrl": "/wishroom/assets/love-letter/envelope-letter.glb",
+            "position": [0, 0, 0],
+            "rotationDeg": [0, 0, 0],
+            "scale": [1, 1, 1],
+            "alphaMode": "opaque",
+            "animations": [
+              {
+                "clipName": "EnvelopeReveal",
+                "startDelaySec": 0,
+                "mode": "once-hold"
+              }
+            ]
+          },
+          {
+            "id": "rose",
+            "label": "Origami Rose",
+            "glbUrl": "/wishroom/assets/love-letter/origami-rose.glb",
+            "position": [-0.075, 0.02, 0.04],
+            "rotationDeg": [0, 14, 0],
+            "scale": [1, 1, 1],
+            "alphaMode": "opaque",
+            "animations": [
+              {
+                "clipName": "RoseBloom",
+                "startDelaySec": 0.9,
+                "mode": "once-hold"
+              }
+            ]
+          },
+          {
+            "id": "butterfly",
+            "label": "Burgundy Monarch Butterfly",
+            "glbUrl": "/wishroom/assets/love-letter/burgundy-monarch.glb",
+            "position": [0.04, 0.12, 0.03],
+            "rotationDeg": [0, 0, 0],
+            "scale": [1, 1, 1],
+            "alphaMode": "cutout",
+            "alphaTest": 0.5,
+            "animations": [
+              {
+                "clipName": "ButterflyFlight",
+                "startDelaySec": 1.5,
+                "mode": "loop"
+              }
+            ]
+          }
+        ],
+        "sequenceRules": [
+          { "clipName": "EnvelopeReveal", "startDelaySec": 0, "mode": "once-hold" },
+          { "clipName": "RoseBloom", "startDelaySec": 0.9, "mode": "once-hold" },
+          { "clipName": "ButterflyFlight", "startDelaySec": 1.5, "mode": "loop" }
+        ],
+        "pricing": {
+          "tier": "free-preview",
+          "currency": "USD",
+          "amountCents": 0,
+          "purchasable": false,
+          "displayBadge": "Free Interactive Preview"
+        }
+      },
+      "grand": {
+        "id": "grand",
+        "label": "Grand",
+        "summary": "Self-contained Grand scene GLB example with expanded bouquet and twin monarchs.",
+        "rootScale": 1.2,
+        "assemblyMode": "self-contained",
+        "glbUrl": "/wishroom/assets/love-letter/love-letter-grand.glb",
+        "sequenceRules": [
+          { "clipName": "EnvelopeReveal", "startDelaySec": 0, "mode": "once-hold" },
+          { "clipName": "RoseBloom", "startDelaySec": 0.8, "mode": "once-hold" },
+          { "clipName": "ButterflyFlight", "startDelaySec": 1.3, "mode": "loop" },
+          { "clipName": "GoldShimmer", "startDelaySec": 1.5, "mode": "loop" }
+        ],
+        "pricing": {
+          "tier": "grand",
+          "currency": "USD",
+          "amountCents": 0,
+          "purchasable": false,
+          "displayBadge": "Free Preview · Grand Scale"
+        }
+      }
+    }
+  }
+}

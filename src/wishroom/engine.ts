@@ -96,7 +96,37 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
   const stageWrap = el('div', `wr-stage-wrap wr-stage-${options.mode}`);
   container.replaceChildren(stageWrap);
 
-  const renderer = createXrRenderer({ antialias: true, powerPreference: 'high-performance', alpha: true }, flags);
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = createXrRenderer({ antialias: true, powerPreference: 'high-performance', alpha: true }, flags);
+  } catch {
+    // Graceful stationery fallback when WebGL is unavailable so recipients still read the note and editor works.
+    let fallbackText = sanitizeCardText(options.initialText);
+    const fb = el('div', 'wr-stage-error');
+    const recEl = el('p', 'wr-eyebrow', `Dearest ${fallbackText.recipient},`);
+    const msgEl = el('p', undefined, fallbackText.message);
+    const sndEl = el('p', 'wr-note', `— ${fallbackText.sender}`);
+    const noteEl = el('p', 'wr-note', '3D preview is unavailable on this browser, so your stationery note is shown directly.');
+    fb.append(recEl, msgEl, sndEl, noteEl);
+    stageWrap.append(fb);
+    return {
+      updateText(next: CardText) {
+        fallbackText = sanitizeCardText(next);
+        recEl.textContent = `Dearest ${fallbackText.recipient},`;
+        msgEl.textContent = fallbackText.message;
+        sndEl.textContent = `— ${fallbackText.sender}`;
+      },
+      async setVariant() {
+        /* no-op without WebGL */
+      },
+      replay() {
+        /* no-op without WebGL */
+      },
+      dispose() {
+        /* no-op without WebGL */
+      },
+    };
+  }
   const bgHex = options.mode === 'immersive' ? 0x1a0b12 : 0xf5ede3;
   renderer.setClearColor(bgHex, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -224,6 +254,8 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
   }
 
   hud.append(statusPill, bar);
+  // Prevent taps on HUD controls (Pause, Replay, scale buttons) from triggering WebXR placement select.
+  hud.addEventListener('beforexrselect', (e) => e.preventDefault());
   stageWrap.append(hud);
 
   const setStatus = (msg: string) => {
@@ -282,7 +314,7 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
     iosArLabel.textContent = 'Preparing AR…';
     iosArLink.hidden = false;
     try {
-      const result = await exportAnimatedUsdz(activeRoot, activeQuickLookClips, 24);
+      const result = await exportAnimatedUsdz(scaleGroup, activeQuickLookClips, 24);
       if (disposed || seq !== usdzExportSeq) {
         URL.revokeObjectURL(result.blobUrl);
         return;

@@ -101,17 +101,16 @@ export function loadLocalCardShare(slug: string): SharedCardPayload | null {
 export function buildRecipientUrl(originAndPath: string, payload: SharedCardPayload): string {
   const url = new URL(originAndPath);
   url.search = '';
-  url.hash = '';
   url.searchParams.set('open', payload.slug);
-  url.searchParams.set('d', encodeCardShare(payload));
+  // Store personalized payload in URL fragment so it stays client-side and is never sent in HTTP requests/logs.
+  url.hash = `d=${encodeCardShare(payload)}`;
   return url.toString();
 }
 
 export function buildSharePageUrl(originAndPath: string, payload: SharedCardPayload): string {
   const url = new URL(originAndPath);
   url.search = '';
-  url.hash = '';
   url.searchParams.set('share', payload.slug);
-  url.searchParams.set('d', encodeCardShare(payload));
+  url.hash = `d=${encodeCardShare(payload)}`;
   return url.toString();
 }

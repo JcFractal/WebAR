@@ -98,5 +98,6 @@ test('Cross-device share link codec round-trips Unicode & multiline messages wit
   assert.match(decoded.text.message, /Line two/);
   const url = buildRecipientUrl('https://wishroom.example/', decoded);
   assert.ok(url.includes(`open=${slug}`));
-  assert.ok(url.includes('d='));
+  assert.ok(url.includes('#d='));
+  assert.equal(new URL(url).searchParams.get('d'), null, 'Note payload must stay in URL fragment, not HTTP query');
 });

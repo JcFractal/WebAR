@@ -127,6 +127,14 @@ function showGreetingError(title: string, message: string): void {
   app.replaceChildren(page);
 }
 
+function mountWithLifecycle(mount: () => () => void): void {
+  const dispose = mount();
+  window.addEventListener('pagehide', dispose, { once: true });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) window.location.reload();
+  });
+}
+
 const params = new URLSearchParams(window.location.search);
 const exp = params.get('exp');
 const greeting = params.get('g');
@@ -134,17 +142,30 @@ if (greeting !== null) {
   app.replaceChildren(el('main', 'page', 'Loading greeting…'));
   void import('./greetings/recipient').then((m) => m.showGreeting(app, greeting.trim(), showGreetingError));
 } else if (params.has('card-spike')) {
-  void import('./cards/spike').then((m) => {
-    const dispose = m.showCardSpike(app);
-    window.addEventListener('pagehide', dispose, { once: true });
-    window.addEventListener('pageshow', (e) => {
-      if (e.persisted) window.location.reload();
-    });
-  });
+  void import('./cards/spike').then((m) => mountWithLifecycle(() => m.showCardSpike(app)));
 } else if (params.has('create')) {
   void import('./greetings/creator').then((m) => m.showCreator(app));
-} else if (exp === null) {
+} else if (params.has('studio')) {
   void showEntry();
-} else {
+} else if (exp !== null) {
   void showExperience(exp.trim());
+} else if (params.has('open')) {
+  const slug = (params.get('open') ?? '').trim();
+  const data = params.get('d');
+  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomRecipientFromParams(app, slug, data)));
+} else if (params.has('share')) {
+  const slug = (params.get('share') ?? '').trim();
+  const data = params.get('d');
+  void import('./wishroom/app').then((m) => void m.showWishroomShare(app, slug, data));
+} else if (params.has('personalize')) {
+  const id = (params.get('personalize') ?? 'love-letter').trim();
+  const variant = params.get('variant');
+  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomPersonalize(app, id, variant)));
+} else if (params.has('card')) {
+  const id = (params.get('card') ?? 'love-letter').trim();
+  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomDetail(app, id)));
+} else if (params.has('collection')) {
+  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomCollection(app)));
+} else {
+  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomLanding(app)));
 }

@@ -15,6 +15,25 @@ export async function showGreeting(
   } catch (err) {
     return showError('Greeting unavailable', err instanceof GreetingUnavailable ? err.message : describeError(err, 'The greeting could not be loaded.'));
   }
+  if (found.greeting.greeting_type === 'animated_card') {
+    const [{ showWishroomRecipient }, { sanitizeCardText }] = await Promise.all([
+      import('../wishroom/app'),
+      import('../cards/textTexture'),
+    ]);
+    const dispose = showWishroomRecipient(app, {
+      slug: found.greeting.slug,
+      templateId: found.greeting.template_id ?? 'love-letter',
+      variant: found.greeting.scene_variant === 'grand' ? 'grand' : 'standard',
+      text: sanitizeCardText(found.greeting.card_payload ?? {}),
+      createdAt: new Date().toISOString(),
+    });
+    window.addEventListener('pagehide', dispose, { once: true });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) window.location.reload();
+    });
+    return;
+  }
+
   const url = found.videoUrl;
   const config = playerConfig(found.greeting, url);
   if (found.draft) config.settings.sourceNote = 'Draft preview: only you can see this until it is published.';

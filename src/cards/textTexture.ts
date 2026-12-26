@@ -40,17 +40,29 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
       lines.push('');
       continue;
     }
-    let current = words[0];
-    for (let i = 1; i < words.length; i++) {
-      const candidate = `${current} ${words[i]}`;
-      if (ctx.measureText(candidate).width <= maxWidth) {
-        current = candidate;
-      } else {
-        lines.push(current);
-        current = words[i];
+    const pushToken = (token: string, current: string): string => {
+      const candidate = current ? `${current} ${token}` : token;
+      if (ctx.measureText(candidate).width <= maxWidth) return candidate;
+      if (current) lines.push(current);
+      if (ctx.measureText(token).width <= maxWidth) return token;
+      // Break unspaced/long tokens (e.g. CJK or long strings) by character so nothing overflows horizontally.
+      let chunk = '';
+      for (const ch of Array.from(token)) {
+        const next = chunk + ch;
+        if (chunk && ctx.measureText(next).width > maxWidth) {
+          lines.push(chunk);
+          chunk = ch;
+        } else {
+          chunk = next;
+        }
       }
+      return chunk;
+    };
+    let current = '';
+    for (const word of words) {
+      current = pushToken(word, current);
     }
-    lines.push(current);
+    if (current) lines.push(current);
   }
   return lines;
 }

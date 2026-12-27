@@ -612,9 +612,13 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
       awaitingArPlacement = false;
       resetToCinematicStart(true);
     } else {
+      const exitedBeforePlacement = awaitingArPlacement;
       awaitingArPlacement = false;
       applyScale(1.0);
       frameCameraForVariant(currentVariant);
+      if (exitedBeforePlacement || !playing) {
+        resetToCinematicStart(true);
+      }
     }
     setStatus(placed ? 'Placed. Pinch or use − / + to adjust size.' : msg);
   };
@@ -935,9 +939,14 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
     async enterAr() {
       if (!arBtn.hidden) {
         await ar.enter();
-      } else if (ql.supportsRelAr || ql.isIos) {
+        if (!ar.active) resetToCinematicStart(true);
+      } else if (ql.supportsRelAr) {
         await prepareAndLaunchQuickLook();
+        if (!playing) resetToCinematicStart(true);
       } else {
+        if (ql.isIos && !ql.supportsRelAr) {
+          setStatus('Open this link in Safari on iPhone to place this greeting in your room.');
+        }
         resetToCinematicStart(true);
       }
     },

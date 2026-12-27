@@ -79,80 +79,109 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
   return lines;
 }
 
+export interface CardTextCanvasOptions {
+  width?: number;
+  height?: number;
+}
+
 /**
- * Renders personalized greeting text onto a 1024x1024 parchment card canvas.
+ * Renders personalized greeting text onto a parchment card canvas.
  * Shared by Three.js (browser + Android WebXR) and USDZExporter (iPhone Quick Look).
+ * Defaults to 1024x1024; pass portrait dimensions (e.g. 768x1200) for Wishroom's 0.149x0.2333m letter surface.
  */
-export function renderCardTextCanvas(text: CardText, canvas?: HTMLCanvasElement): HTMLCanvasElement {
+export function renderCardTextCanvas(
+  text: CardText,
+  canvas?: HTMLCanvasElement,
+  options?: CardTextCanvasOptions,
+): HTMLCanvasElement {
   const el = canvas ?? document.createElement('canvas');
-  const size = 1024;
-  if (el.width !== size) el.width = size;
-  if (el.height !== size) el.height = size;
+  const width = options?.width ?? (el.width || 1024);
+  const height = options?.height ?? (el.height || 1024);
+  if (el.width !== width) el.width = width;
+  if (el.height !== height) el.height = height;
   const ctx = el.getContext('2d');
   if (!ctx) return el;
 
-  // Warm handmade paper base
-  const grad = ctx.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, '#fcf7ee');
-  grad.addColorStop(0.5, '#f6ecdc');
-  grad.addColorStop(1, '#efe0c8');
+  const minSide = Math.min(width, height);
+  const padX = Math.round(width * 0.115);
+  const textMaxW = width - padX * 2;
+  const borderOuter = Math.round(minSide * 0.042);
+  const borderInner = Math.round(minSide * 0.06);
+
+  // Warm handmade ivory paper base (tuned so studio lighting never washes out dark ink)
+  const grad = ctx.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, '#f5ebdc');
+  grad.addColorStop(0.5, '#efe2ce');
+  grad.addColorStop(1, '#e5d3b8');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
+  ctx.fillRect(0, 0, width, height);
 
   // Subtle paper grain speckles (deterministic)
-  ctx.fillStyle = 'rgba(130, 95, 65, 0.035)';
+  ctx.fillStyle = 'rgba(130, 95, 65, 0.03)';
   for (let i = 0; i < 420; i++) {
-    const x = (i * 197 + 43) % size;
-    const y = (i * 313 + 71) % size;
+    const x = (i * 197 + 43) % width;
+    const y = (i * 313 + 71) % height;
     const r = (i % 3) + 1;
     ctx.fillRect(x, y, r, r);
   }
 
-  // Outer & inner foil-gold border
+  // Outer & inner champagne-gold border
   ctx.strokeStyle = '#c59b43';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(42, 42, size - 84, size - 84);
+  ctx.lineWidth = Math.max(4, Math.round(minSide * 0.006));
+  ctx.strokeRect(borderOuter, borderOuter, width - borderOuter * 2, height - borderOuter * 2);
   ctx.strokeStyle = 'rgba(197, 155, 67, 0.45)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(58, 58, size - 116, size - 116);
+  ctx.strokeRect(borderInner, borderInner, width - borderInner * 2, height - borderInner * 2);
 
   // Header ornament
-  ctx.fillStyle = '#8b1e3f';
-  ctx.font = '600 28px Georgia, "Times New Roman", serif';
+  ctx.fillStyle = '#5c0f24';
+  const headerFontPx = Math.round(minSide * 0.03);
+  ctx.font = `700 ${headerFontPx}px "Cormorant Garamond", Georgia, "Times New Roman", serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('THE LOVE LETTER', size / 2, 118);
+  const headerY = Math.round(height * 0.115);
+  ctx.fillText('THE LOVE LETTER', width / 2, headerY);
 
   ctx.strokeStyle = '#c59b43';
   ctx.lineWidth = 2;
+  const ruleHalf = Math.round(width * 0.16);
+  const ruleY = headerY + Math.round(height * 0.032);
   ctx.beginPath();
-  ctx.moveTo(size / 2 - 140, 148);
-  ctx.lineTo(size / 2 + 140, 148);
+  ctx.moveTo(width / 2 - ruleHalf, ruleY);
+  ctx.lineTo(width / 2 + ruleHalf, ruleY);
   ctx.stroke();
 
-  // Recipient salutation
-  ctx.fillStyle = '#5c142a';
-  ctx.font = 'italic 700 56px Georgia, "Times New Roman", serif';
+  // Recipient salutation (deep burgundy, high readability)
+  ctx.fillStyle = '#2d0411';
+  let recFontPx = Math.round(minSide * 0.076);
   const recipientLine = `Dearest ${text.recipient},`;
-  const recLines = wrapLines(ctx, recipientLine, size - 180).slice(0, 2);
-  let y = 236;
+  let recLines: string[] = [];
+  while (recFontPx >= 28) {
+    ctx.font = `italic 700 ${recFontPx}px "Cormorant Garamond", Georgia, "Times New Roman", serif`;
+    recLines = wrapLines(ctx, recipientLine, textMaxW);
+    if (recLines.length <= 2) break;
+    recFontPx -= 3;
+  }
+  recLines = recLines.slice(0, 2);
+  const recLineH = Math.round(recFontPx * 1.18);
+  let y = Math.round(height * 0.22);
   for (const line of recLines) {
-    ctx.fillText(line, size / 2, y);
-    y += 66;
+    ctx.fillText(line, width / 2, y);
+    y += recLineH;
   }
 
-  // Message body: auto-step font size down so all lines fit cleanly above the signature
-  ctx.fillStyle = '#2d1c1e';
-  const bodyTop = Math.max(y + 32, 368);
-  const bodyBottom = size - 210;
+  // Message body: deep burgundy-charcoal ink, bold weight, auto-sized to fill cleanly
+  ctx.fillStyle = '#18040a';
+  const bodyTop = Math.max(y + Math.round(height * 0.035), Math.round(height * 0.33));
+  const bodyBottom = Math.round(height * 0.8);
   const availableHeight = bodyBottom - bodyTop;
-  let fontSize = 42;
-  let lineHeight = 56;
+  let fontSize = Math.round(minSide * 0.066);
+  let lineHeight = Math.round(fontSize * 1.34);
   let bodyLines: string[] = [];
-  while (fontSize >= 14) {
-    ctx.font = `400 ${fontSize}px Georgia, "Times New Roman", serif`;
-    lineHeight = Math.round(fontSize * 1.34);
-    bodyLines = wrapLines(ctx, text.message, size - 190);
+  while (fontSize >= 18) {
+    ctx.font = `600 ${fontSize}px Georgia, "Times New Roman", serif`;
+    lineHeight = Math.round(fontSize * 1.36);
+    bodyLines = wrapLines(ctx, text.message, textMaxW);
     if (bodyLines.length * lineHeight <= availableHeight) break;
     fontSize -= 2;
   }
@@ -163,17 +192,27 @@ export function renderCardTextCanvas(text: CardText, canvas?: HTMLCanvasElement)
     const last = visibleLines[visibleLines.length - 1];
     visibleLines[visibleLines.length - 1] = last.endsWith('…') ? last : `${last.replace(/\s+$/, '')}…`;
   }
+  const blockH = visibleLines.length * lineHeight;
+  const startY = bodyTop + Math.max(0, Math.round((availableHeight - blockH) * 0.35)) + Math.round(lineHeight * 0.45);
   visibleLines.forEach((line, idx) => {
-    ctx.fillText(line, size / 2, bodyTop + idx * lineHeight);
+    ctx.fillText(line, width / 2, startY + idx * lineHeight);
   });
 
-  // Sender sign-off
-  ctx.fillStyle = '#8b1e3f';
-  ctx.font = 'italic 600 46px Georgia, "Times New Roman", serif';
-  const senderLines = wrapLines(ctx, `— ${text.sender}`, size - 200).slice(0, 2);
-  const footerY = size - 155;
+  // Sender sign-off (dark burgundy)
+  ctx.fillStyle = '#520d22';
+  let sndFontPx = Math.round(minSide * 0.054);
+  let senderLines: string[] = [];
+  while (sndFontPx >= 24) {
+    ctx.font = `italic 700 ${sndFontPx}px "Cormorant Garamond", Georgia, "Times New Roman", serif`;
+    senderLines = wrapLines(ctx, `— ${text.sender}`, textMaxW);
+    if (senderLines.length <= 2) break;
+    sndFontPx -= 3;
+  }
+  senderLines = senderLines.slice(0, 2);
+  const footerY = Math.round(height * 0.86);
+  const sndLineH = Math.round(sndFontPx * 1.18);
   senderLines.forEach((line, idx) => {
-    ctx.fillText(line, size / 2, footerY + idx * 54);
+    ctx.fillText(line, width / 2, footerY + idx * sndLineH);
   });
 
   return el;
@@ -186,8 +225,12 @@ export interface CardTextHandle {
   dispose: () => void;
 }
 
-export function createCardTextTexture(initial: CardText, flipY = true): CardTextHandle {
-  const canvas = renderCardTextCanvas(initial);
+export function createCardTextTexture(
+  initial: CardText,
+  flipY = true,
+  options?: CardTextCanvasOptions,
+): CardTextHandle {
+  const canvas = renderCardTextCanvas(initial, undefined, options);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.flipY = flipY;
@@ -197,7 +240,7 @@ export function createCardTextTexture(initial: CardText, flipY = true): CardText
     canvas,
     texture,
     update(next: CardText) {
-      renderCardTextCanvas(next, canvas);
+      renderCardTextCanvas(next, canvas, options);
       texture.needsUpdate = true;
     },
     dispose() {

@@ -74,6 +74,37 @@ export function normalizeClipsForUsdz(clips: THREE.AnimationClip[], fps = 30): T
 }
 
 /**
+ * Extends an AnimationClip's final pose out to `targetDurationSec` so iPhone Quick Look
+ * gives recipients extra serene reading time before the USDZ loops back to t = 0.
+ */
+export function extendClipReadingHold(clips: THREE.AnimationClip[], targetDurationSec: number): THREE.AnimationClip[] {
+  return clips.map((clip) => {
+    if (clip.duration >= targetDurationSec - 0.05) return clip;
+    const outTracks = clip.tracks.map((track) => {
+      const binding = THREE.PropertyBinding.parseTrackName(track.name);
+      const prop = binding.propertyName;
+      if (prop !== 'position' && prop !== 'quaternion' && prop !== 'scale') return track;
+      const stride = prop === 'quaternion' ? 4 : 3;
+      const lastTime = track.times[track.times.length - 1] ?? 0;
+      if (lastTime >= targetDurationSec - 0.05 || track.values.length < stride) return track;
+
+      const times = Array.from(track.times);
+      const values = Array.from(track.values);
+      times.push(targetDurationSec);
+      const start = values.length - stride;
+      for (let i = 0; i < stride; i++) values.push(values[start + i]);
+      return prop === 'quaternion'
+        ? new THREE.QuaternionKeyframeTrack(track.name, times, values)
+        : new THREE.VectorKeyframeTrack(track.name, times, values);
+    });
+    return new THREE.AnimationClip(clip.name, targetDurationSec, outTracks);
+  });
+}
+
+/** Max payload accepted by Vercel serverless `/api/usdz-relay` (4 MiB). */
+export const USDZ_HTTPS_RELAY_MAX_BYTES = 4 * 1024 * 1024;
+
+/**
  * Exports a Three.js Object3D + AnimationClips to a Quick Look-compatible animated USDZ Blob.
  * Runs 100% client-side in the browser.
  */
@@ -84,6 +115,16 @@ export async function exportAnimatedUsdz(
 ): Promise<UsdzExportResult> {
   const started = performance.now();
   root.updateMatrixWorld(true);
+  // Ensure 2.5D cutout materials (alphaMode: MASK) stay opaque-cutout for Quick Look parity.
+  root.traverse((obj) => {
+    if (!(obj instanceof THREE.Mesh)) return;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const mat of mats) {
+      if (mat instanceof THREE.MeshStandardMaterial && mat.alphaTest > 0) {
+        mat.transparent = false;
+      }
+    }
+  });
   const normalizedClips = normalizeClipsForUsdz(clips, fps);
   const exporter = new USDZExporter();
   const arrayBuffer = await exporter.parseAsync(root, {

@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as THREE from 'three';
 import { inspectScene } from '../src/cards/glb.ts';
+import { extendClipReadingHold } from '../src/cards/usdz.ts';
 import { buildSequencedLoveLetter } from '../src/wishroom/sequencedPlaceholder.ts';
 import { AnimationSequencer } from '../src/wishroom/sequencer.ts';
 import { getTemplate, listTemplates, validateTemplateManifest } from '../src/wishroom/templates/registry.ts';
@@ -49,8 +50,12 @@ test('buildSequencedLoveLetter produces USDZ-safe Standard and Grand scenes with
 test('AnimationSequencer holds once-hold clips on final pose while keeping looping clips running and resets on replay', () => {
   const tex = new THREE.Texture();
   const built = buildSequencedLoveLetter(tex, 'standard');
-  const tpl = getTemplate('love-letter')!;
-  const seq = new AnimationSequencer(built.root, built.clips, tpl.variants.standard.sequenceRules);
+  const seq = new AnimationSequencer(built.root, built.clips, [
+    { clipName: 'EnvelopeReveal', startDelaySec: 0, mode: 'once-hold' },
+    { clipName: 'RoseBloom', startDelaySec: 0.9, mode: 'once-hold' },
+    { clipName: 'ButterflyFlight', startDelaySec: 1.5, mode: 'loop' },
+    { clipName: 'GoldShimmer', startDelaySec: 1.8, mode: 'loop' },
+  ]);
 
   assert.equal(seq.getPhase(), 'revealing');
   const letter = built.root.getObjectByName('LetterCard')!;
@@ -100,4 +105,51 @@ test('Cross-device share link codec round-trips Unicode & multiline messages wit
   assert.ok(url.includes(`open=${slug}`));
   assert.ok(url.includes('#d='));
   assert.equal(new URL(url).searchParams.get('d'), null, 'Note payload must stay in URL fragment, not HTTP query');
+});
+
+test('Batch 07 V2 production assets, renders, and 12-cue timeline manifest are wired and present on disk', () => {
+  const tpl = getTemplate('love-letter')!;
+  assert.equal(tpl.variants.standard.assemblyMode, 'self-contained');
+  assert.equal(tpl.variants.grand.assemblyMode, 'self-contained');
+
+  const requiredPublicPaths = [
+    tpl.previewImage,
+    tpl.variants.standard.previewImage,
+    tpl.variants.standard.glbUrl,
+    tpl.variants.standard.ambientGlbUrl,
+    tpl.variants.standard.quickLookGlbUrl,
+    tpl.variants.standard.timelineUrl,
+    tpl.variants.grand.previewImage,
+    tpl.variants.grand.glbUrl,
+    tpl.variants.grand.ambientGlbUrl,
+    tpl.variants.grand.timelineUrl,
+  ];
+  for (const rel of requiredPublicPaths) {
+    assert.ok(rel, 'Asset path must be defined');
+    const diskPath = resolve('public', rel!.replace(/^\//, ''));
+    assert.equal(existsSync(diskPath), true, `Missing staged Batch 07 file: ${diskPath}`);
+  }
+
+  const timeline = JSON.parse(readFileSync(resolve('public/wishroom/templates/Wishroom_Cinematic_Timeline_V2.json'), 'utf8')) as {
+    cinematic_duration_sec: number;
+    ambient_loop_duration_sec: number;
+    cues: Array<{ id: string; time_sec: number }>;
+  };
+  assert.equal(timeline.cinematic_duration_sec, 28);
+  assert.equal(timeline.ambient_loop_duration_sec, 8);
+  assert.equal(timeline.cues.length, 12);
+  assert.equal(timeline.cues[0].id, 'butterfly_arrival');
+  assert.equal(timeline.cues[timeline.cues.length - 1].id, 'ambient_loop_transition');
+});
+
+test('extendClipReadingHold stretches a 28s Grand clip to 36s while holding the final pose steady', () => {
+  const track = new THREE.VectorKeyframeTrack('Letter.position', [0, 14, 28], [0, 0, 0, 0, 0.2, 0, 0, 0.23, 0.03]);
+  const clip = new THREE.AnimationClip('Wishroom_Valentine_Cinematic_V2', 28, [track]);
+  const [extended] = extendClipReadingHold([clip], 36);
+  assert.equal(extended.duration, 36);
+  const t = extended.tracks[0];
+  assert.equal(t.times[t.times.length - 1], 36);
+  assert.ok(Math.abs(t.values[t.values.length - 3] - 0) < 1e-5);
+  assert.ok(Math.abs(t.values[t.values.length - 2] - 0.23) < 1e-5);
+  assert.ok(Math.abs(t.values[t.values.length - 1] - 0.03) < 1e-5);
 });

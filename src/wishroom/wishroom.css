@@ -789,11 +789,164 @@
   color: var(--wr-burgundy);
 }
 
+/* Editions Showcase & Atelier Gallery */
+.wr-editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.wr-edition-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--wr-surface);
+  border: 1px solid var(--wr-border);
+  box-shadow: var(--wr-shadow);
+}
+
+.wr-edition-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #efe6da;
+}
+
+.wr-edition-body {
+  padding: 1.4rem 1.5rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.wr-edition-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wr-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.wr-gallery-item {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--wr-surface);
+  border: 1px solid var(--wr-border);
+  box-shadow: 0 12px 28px rgba(43, 29, 32, 0.06);
+}
+
+.wr-gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.wr-gallery-item figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.86rem;
+  color: var(--wr-ink-muted);
+}
+
+/* Recipient Invitation Overlay */
+.wr-invite-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 35%, rgba(45, 16, 28, 0.76), rgba(22, 8, 14, 0.92));
+  backdrop-filter: blur(8px);
+}
+
+.wr-invite-overlay[hidden] {
+  display: none;
+}
+
+.wr-invite-card {
+  width: min(440px, 100%);
+  padding: 2.1rem 1.85rem;
+  border-radius: 26px;
+  background: linear-gradient(165deg, #fdfaf4, #f5eadb);
+  color: #2b1d20;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.wr-invite-card .wr-h2 {
+  color: #3d1020;
+  margin: 0;
+}
+
+.wr-invite-card .wr-note {
+  color: #6b555a;
+}
+
+.wr-invite-card .wr-btn-primary {
+  background: #661d31;
+  color: #fff9f2;
+  border-color: #661d31;
+}
+
+.wr-invite-card .wr-btn-ghost {
+  background: rgba(102, 29, 49, 0.06);
+  color: #4a1425;
+  border: 1px solid rgba(102, 29, 49, 0.3);
+}
+
+.wr-invite-seal {
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  margin-bottom: 0.15rem;
+}
+
+.wr-invite-from {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--wr-burgundy);
+}
+
+.wr-invite-desc {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--wr-ink-muted);
+}
+
+.wr-invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .wr-hero,
   .wr-split,
-  .wr-share-card {
+  .wr-share-card,
+  .wr-editions,
+  .wr-gallery {
     grid-template-columns: 1fr;
   }
 

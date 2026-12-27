@@ -96,7 +96,7 @@ export function showWishroomLanding(app: HTMLElement): () => void {
   );
   const actions = el('div', 'wr-actions');
   const ctaPrimary = el('a', 'wr-btn wr-btn-primary', 'Personalize The Love Letter');
-  ctaPrimary.href = routeUrl('?personalize=love-letter');
+  ctaPrimary.href = routeUrl('?personalize=love-letter&variant=grand');
   const ctaSecondary = el('a', 'wr-btn wr-btn-secondary', 'Explore Collection');
   ctaSecondary.href = routeUrl('?collection=valentines');
   actions.append(ctaPrimary, ctaSecondary);
@@ -106,13 +106,54 @@ export function showWishroomLanding(app: HTMLElement): () => void {
   hero.append(copy, heroStage);
   main.append(hero);
 
+  // Two distinct editions showcase (Standard vs Grand using approved V2 renders)
+  const editionsSec = el('section', 'wr-section');
+  editionsSec.append(
+    el('p', 'wr-eyebrow', 'Two Editions of The Love Letter'),
+    el('h2', 'wr-h2', 'Intimate tabletop garden or room-scale floral sanctuary'),
+  );
+  const edGrid = el('div', 'wr-editions');
+  for (const id of ['standard', 'grand'] as const) {
+    const v = flagship.variants[id];
+    const card = el('article', 'wr-edition-card');
+    if (v.previewImage) {
+      const img = el('img', 'wr-edition-img');
+      img.src = v.previewImage;
+      img.alt = `${flagship.name} — ${v.label} Edition`;
+      img.loading = 'lazy';
+      card.append(img);
+    }
+    const body = el('div', 'wr-edition-body');
+    const tagRow = el('div', 'wr-edition-tags');
+    tagRow.append(el('span', 'wr-badge', `${v.label} Edition`));
+    if (v.editionMeta) {
+      tagRow.append(el('span', 'wr-badge wr-badge-muted', v.editionMeta.rosesLabel));
+    }
+    const h3 = el('h3', 'wr-card-title', `${flagship.name} · ${v.label}`);
+    const p = el('p', 'wr-card-sub', v.summary);
+    const metaNote = v.editionMeta ? el('p', 'wr-note', `${v.editionMeta.footprintLabel} · ${v.editionMeta.highlight}`) : null;
+    const row = el('div', 'wr-actions');
+    const pBtn = el('a', 'wr-btn wr-btn-primary', `Personalize ${v.label}`);
+    pBtn.href = routeUrl(`?personalize=${encodeURIComponent(flagship.id)}&variant=${id}`);
+    const dBtn = el('a', 'wr-btn wr-btn-secondary', `Preview ${v.label}`);
+    dBtn.href = routeUrl(`?card=${encodeURIComponent(flagship.id)}&variant=${id}`);
+    row.append(pBtn, dBtn);
+    body.append(tagRow, h3, p);
+    if (metaNote) body.append(metaNote);
+    body.append(row);
+    card.append(body);
+    edGrid.append(card);
+  }
+  editionsSec.append(edGrid);
+  main.append(editionsSec);
+
   // How it works
   const howSec = el('section', 'wr-section');
   howSec.append(el('p', 'wr-eyebrow', 'Effortless Gifting'), el('h2', 'wr-h2', 'From your words to their space in moments'));
   const steps = el('div', 'wr-steps');
   const stepData = [
-    ['01', 'Choose a paper-art card', 'Browse our seasonal stationery pieces, each crafted to unfold with layered animation and tactile charm.'],
-    ['02', 'Write your personal note', 'Add their name, your message, and your signature—watching your card update live in 3D as you write.'],
+    ['01', 'Choose your edition', 'Select Standard for an intimate 12-rose tabletop bloom or Grand for an expansive 18-rose spatial sanctuary.'],
+    ['02', 'Write your personal note', 'Add their name, your message, and your signature—watching your stationery update live in 3D as you write.'],
     ['03', 'Share by link or QR', 'Send a private link or print the QR code. Recipients open it directly in their browser with no account required.'],
   ];
   for (const [num, title, desc] of stepData) {
@@ -131,9 +172,10 @@ export function showWishroomLanding(app: HTMLElement): () => void {
 
   app.replaceChildren(shell);
 
+  // Feature the Grand cinematic experience live on the landing page.
   const viewer = mountWishroomScene(heroStage, {
     template: flagship,
-    variant: 'standard',
+    variant: 'grand',
     initialText: flagship.defaultText,
     mode: 'editorial',
     showArControls: false,
@@ -200,25 +242,25 @@ export function showWishroomCollection(app: HTMLElement): () => void {
 }
 
 /** 3. Individual Greeting Detail Page */
-export function showWishroomDetail(app: HTMLElement, templateId: string): () => void {
+export function showWishroomDetail(app: HTMLElement, templateId: string, initialVariant?: string | null): () => void {
   const tpl = getTemplate(templateId) ?? getTemplate('love-letter')!;
   document.title = `${tpl.name} · Wishroom`;
   const { shell, main } = buildShell('collection');
 
-  let selectedVariant: SceneVariantId = 'standard';
+  let selectedVariant: SceneVariantId = resolveVariant(tpl, initialVariant);
 
   const split = el('section', 'wr-split');
   const stagePanel = el('div', 'wr-stage-panel');
 
   const panel = el('div', 'wr-panel');
-  const badge = el('span', 'wr-badge', tpl.variants.standard.pricing.displayBadge);
+  const badge = el('span', 'wr-badge', tpl.variants[selectedVariant].pricing.displayBadge);
   const title = el('h1', 'wr-h1', tpl.name);
   title.style.fontSize = 'clamp(2.1rem, 4vw, 3rem)';
   title.style.marginTop = '0.75rem';
   const desc = el('p', 'wr-lead', tpl.description);
   desc.style.marginBottom = '1.25rem';
 
-  const varLabel = el('p', 'wr-eyebrow', 'Arrangement Size');
+  const varLabel = el('p', 'wr-eyebrow', 'Choose Edition');
   varLabel.style.marginBottom = '0.35rem';
   const varRow = el('div', 'wr-variants');
 
@@ -226,7 +268,7 @@ export function showWishroomDetail(app: HTMLElement, templateId: string): () => 
   for (const h of tpl.highlights) list.append(el('li', undefined, h));
 
   const actions = el('div', 'wr-actions');
-  const personalizeBtn = el('a', 'wr-btn wr-btn-primary', 'Personalize this card');
+  const personalizeBtn = el('a', 'wr-btn wr-btn-primary', 'Personalize this edition');
   const updateCta = () => {
     personalizeBtn.href = routeUrl(`?personalize=${encodeURIComponent(tpl.id)}&variant=${selectedVariant}`);
   };
@@ -240,6 +282,34 @@ export function showWishroomDetail(app: HTMLElement, templateId: string): () => 
   panel.append(badge, title, desc, varLabel, varRow, list, actions, note);
   split.append(stagePanel, panel);
   main.append(split);
+
+  // Approved studio still gallery showcasing Standard & Grand visual composition
+  if (tpl.id === 'love-letter') {
+    const galSec = el('section', 'wr-section');
+    galSec.append(
+      el('p', 'wr-eyebrow', 'Atelier Views'),
+      el('h2', 'wr-h2', 'Designed to be admired from every angle'),
+    );
+    const gal = el('div', 'wr-gallery');
+    const stills: Array<[string, string]> = [
+      ['/wishroom/renders/standard-hero.webp', 'Standard Edition · Intimate 12-rose garden'],
+      ['/wishroom/renders/grand-hero.webp', 'Grand Edition · Expansive 18-rose sanctuary'],
+      ['/wishroom/renders/grand-living-room.webp', 'Room-scale presence · Eye-level living room view'],
+      ['/wishroom/renders/grand-closeup.webp', 'Handcrafted centerpiece · Foil-edged paper roses & letter'],
+    ];
+    for (const [src, caption] of stills) {
+      const fig = el('figure', 'wr-gallery-item');
+      const img = el('img');
+      img.src = src;
+      img.alt = caption;
+      img.loading = 'lazy';
+      fig.append(img, el('figcaption', undefined, caption));
+      gal.append(fig);
+    }
+    galSec.append(gal);
+    main.append(galSec);
+  }
+
   app.replaceChildren(shell);
 
   const viewer = mountWishroomScene(stagePanel, {
@@ -256,7 +326,10 @@ export function showWishroomDetail(app: HTMLElement, templateId: string): () => 
     const btn = el('button', 'wr-variant-btn');
     btn.type = 'button';
     btn.setAttribute('aria-pressed', String(id === selectedVariant));
-    btn.append(el('strong', undefined, v.label), el('span', undefined, v.summary));
+    btn.append(
+      el('strong', undefined, v.editionMeta ? `${v.label} · ${v.editionMeta.rosesLabel}` : v.label),
+      el('span', undefined, v.summary),
+    );
     btn.addEventListener('click', () => {
       selectedVariant = id;
       variantButtons.forEach((b, idx) => b.setAttribute('aria-pressed', String((idx === 0 ? 'standard' : 'grand') === id)));
@@ -339,11 +412,11 @@ export function showWishroomPersonalize(app: HTMLElement, templateId: string, in
   const actions = el('div', 'wr-actions');
   const shareBtn = el('button', 'wr-btn wr-btn-primary', 'Create shareable link');
   shareBtn.type = 'submit';
-  const replayBtn = el('button', 'wr-btn wr-btn-secondary', 'Replay reveal');
+  const replayBtn = el('button', 'wr-btn wr-btn-secondary', 'Watch 28s reveal');
   replayBtn.type = 'button';
   actions.append(shareBtn, replayBtn);
 
-  const note = el('p', 'wr-note', 'Text scales automatically to fit within the stationery margins. Recipients open your link with no account needed.');
+  const note = el('p', 'wr-note', 'Your stationery note updates live as you write and scales automatically to fit. Tap “Watch 28s reveal” anytime to preview the full opening story.');
 
   form.append(varRow, recField, msgField, sndField, actions, note);
   panel.append(form);
@@ -357,6 +430,7 @@ export function showWishroomPersonalize(app: HTMLElement, templateId: string, in
     initialText: tpl.defaultText,
     mode: 'editorial',
     showArControls: false,
+    initialPhase: 'ambient',
   });
 
   for (const id of ['standard', 'grand'] as const) {
@@ -364,7 +438,10 @@ export function showWishroomPersonalize(app: HTMLElement, templateId: string, in
     const btn = el('button', 'wr-variant-btn');
     btn.type = 'button';
     btn.setAttribute('aria-pressed', String(id === variant));
-    btn.append(el('strong', undefined, v.label), el('span', undefined, v.summary));
+    btn.append(
+      el('strong', undefined, v.editionMeta ? `${v.label} · ${v.editionMeta.rosesLabel}` : v.label),
+      el('span', undefined, v.summary),
+    );
     btn.addEventListener('click', () => {
       variant = id;
       variantButtons.forEach((b, idx) => b.setAttribute('aria-pressed', String((idx === 0 ? 'standard' : 'grand') === id)));
@@ -515,13 +592,14 @@ export async function showWishroomShare(app: HTMLElement, slug: string, encoded:
 /** 6. Recipient Experience (no account required) */
 export function showWishroomRecipient(app: HTMLElement, payload: SharedCardPayload): () => void {
   const tpl = getTemplate(payload.templateId) ?? getTemplate('love-letter')!;
+  const variantCfg = tpl.variants[payload.variant];
   document.title = `For ${payload.text.recipient} · Wishroom`;
 
   const shell = el('div', 'wr-recipient-shell');
   const top = el('header', 'wr-recipient-top');
   const meta = el('div');
   meta.append(
-    el('p', 'wr-recipient-sub', 'Wishroom · Paper Magic'),
+    el('p', 'wr-recipient-sub', `Wishroom · ${tpl.name} (${variantCfg.label})`),
     el('h1', 'wr-recipient-title', `For ${payload.text.recipient}`),
   );
   const createOwn = el('a', 'wr-pill', 'Create yours');
@@ -529,7 +607,31 @@ export function showWishroomRecipient(app: HTMLElement, payload: SharedCardPaylo
   top.append(meta, createOwn);
 
   const stage = el('div', 'wr-recipient-stage');
-  shell.append(top, stage);
+
+  // Elegant invitation overlay: recipient chooses Room AR or 3D before the 28s story begins
+  const invite = el('div', 'wr-invite-overlay');
+  const inviteCard = el('div', 'wr-invite-card');
+  inviteCard.append(
+    el('span', 'wr-seal wr-invite-seal', 'W'),
+    el('p', 'wr-eyebrow', `${tpl.collection} · ${variantCfg.label} Edition`),
+    el('h2', 'wr-h2', `A Love Letter for ${payload.text.recipient}`),
+    el('p', 'wr-invite-from', `Sent with love by ${payload.text.sender}`),
+    el(
+      'p',
+      'wr-invite-desc',
+      'Place this handcrafted paper garden in your room to watch it unfold around you, or open the interactive 3D version right here.',
+    ),
+  );
+  const inviteActions = el('div', 'wr-invite-actions');
+  const openArBtn = el('button', 'wr-btn wr-btn-primary', 'Experience in your room');
+  openArBtn.type = 'button';
+  const open3dBtn = el('button', 'wr-btn wr-btn-secondary', 'Watch in 3D');
+  open3dBtn.type = 'button';
+  inviteActions.append(openArBtn, open3dBtn);
+  inviteCard.append(inviteActions, el('p', 'wr-note', 'No app or account needed.'));
+  invite.append(inviteCard);
+
+  shell.append(top, stage, invite);
   app.replaceChildren(shell);
 
   const viewer = mountWishroomScene(stage, {
@@ -538,6 +640,21 @@ export function showWishroomRecipient(app: HTMLElement, payload: SharedCardPaylo
     initialText: payload.text,
     mode: 'immersive',
     showArControls: true,
+    autoStart: false,
+  });
+
+  const dismissInvite = () => {
+    invite.hidden = true;
+  };
+
+  open3dBtn.addEventListener('click', () => {
+    dismissInvite();
+    viewer.startExperience();
+  });
+
+  openArBtn.addEventListener('click', () => {
+    dismissInvite();
+    void viewer.enterAr();
   });
 
   return () => viewer.dispose();

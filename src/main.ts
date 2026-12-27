@@ -165,7 +165,8 @@ if (greeting !== null) {
   void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomPersonalize(app, id, variant)));
 } else if (params.has('card')) {
   const id = (params.get('card') ?? 'love-letter').trim();
-  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomDetail(app, id)));
+  const variant = params.get('variant');
+  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomDetail(app, id, variant)));
 } else if (params.has('collection')) {
   void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomCollection(app)));
 } else {

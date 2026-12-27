@@ -95,8 +95,8 @@ export function renderCardTextCanvas(
   options?: CardTextCanvasOptions,
 ): HTMLCanvasElement {
   const el = canvas ?? document.createElement('canvas');
-  const width = options?.width ?? (el.width || 1024);
-  const height = options?.height ?? (el.height || 1024);
+  const width = options?.width ?? (canvas ? canvas.width || 1024 : 1024);
+  const height = options?.height ?? (canvas ? canvas.height || 1024 : 1024);
   if (el.width !== width) el.width = width;
   if (el.height !== height) el.height = height;
   const ctx = el.getContext('2d');

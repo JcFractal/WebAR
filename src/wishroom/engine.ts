@@ -616,7 +616,7 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
       awaitingArPlacement = false;
       applyScale(1.0);
       frameCameraForVariant(currentVariant);
-      if (exitedBeforePlacement || !playing) {
+      if (exitedBeforePlacement) {
         resetToCinematicStart(true);
       }
     }

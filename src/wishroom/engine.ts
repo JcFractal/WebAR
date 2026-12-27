@@ -875,6 +875,7 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
   resize();
 
   const clock = new THREE.Clock();
+  const handoffScratchQuat = new THREE.Quaternion();
   renderer.setAnimationLoop((_t, frame) => {
     if (disposed) return;
     const dt = Math.min(clock.getDelta(), 0.1);
@@ -901,7 +902,8 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
           const ease = u * u * (3 - 2 * u);
           for (const h of handoffNodes) {
             h.node.position.lerpVectors(h.fromPos, h.node.position, ease);
-            h.node.quaternion.slerpQuaternions(h.fromQuat, h.node.quaternion, ease);
+            handoffScratchQuat.copy(h.node.quaternion);
+            h.node.quaternion.slerpQuaternions(h.fromQuat, handoffScratchQuat, ease);
           }
           if (u >= 1) handoffNodes = [];
         }

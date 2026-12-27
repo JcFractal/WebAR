@@ -433,11 +433,43 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
     stageWrap.dispatchEvent(new CustomEvent('wishroom:cue', { detail: cue }));
   }
 
+  const HANDOFF_BLEND_SEC = 0.85;
+  interface HandoffNode {
+    node: THREE.Object3D;
+    fromPos: THREE.Vector3;
+    fromQuat: THREE.Quaternion;
+  }
+  let handoffNodes: HandoffNode[] = [];
+  let handoffElapsed = 0;
+
   function switchToAmbientSeamless(): void {
     if (!ambientRoot || !ambientAction || !ambientMixer) return;
+    const endPoses = new Map<string, { pos: THREE.Vector3; quat: THREE.Quaternion }>();
+    if (cinematicRoot) {
+      cinematicRoot.traverse((obj) => {
+        if (obj.name) {
+          endPoses.set(obj.name, { pos: obj.position.clone(), quat: obj.quaternion.clone() });
+        }
+      });
+    }
+
     ambientAction.reset();
     ambientAction.play();
     ambientMixer.update(0);
+
+    handoffNodes = [];
+    handoffElapsed = 0;
+    ambientRoot.traverse((obj) => {
+      if (!obj.name) return;
+      const from = endPoses.get(obj.name);
+      if (!from) return;
+      if (obj.position.distanceToSquared(from.pos) > 0.0002) {
+        handoffNodes.push({ node: obj, fromPos: from.pos, fromQuat: from.quat });
+        obj.position.copy(from.pos);
+        obj.quaternion.copy(from.quat);
+      }
+    });
+
     ambientRoot.visible = true;
     if (cinematicRoot) cinematicRoot.visible = false;
     phase = 'ambient';
@@ -447,6 +479,8 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
 
   function resetToCinematicStart(shouldPlay: boolean): void {
     firedCueIds.clear();
+    handoffNodes = [];
+    handoffElapsed = 0;
     playing = shouldPlay;
     playBtn.textContent = playing ? 'Pause' : 'Play';
 
@@ -857,6 +891,16 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
         }
       } else if (phase === 'ambient' && ambientMixer) {
         ambientMixer.update(dt);
+        if (handoffNodes.length > 0) {
+          handoffElapsed += dt;
+          const u = Math.min(1, handoffElapsed / HANDOFF_BLEND_SEC);
+          const ease = u * u * (3 - 2 * u);
+          for (const h of handoffNodes) {
+            h.node.position.lerpVectors(h.fromPos, h.node.position, ease);
+            h.node.quaternion.slerpQuaternions(h.fromQuat, h.node.quaternion, ease);
+          }
+          if (u >= 1) handoffNodes = [];
+        }
       }
     }
 

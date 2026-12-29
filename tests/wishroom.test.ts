@@ -178,3 +178,17 @@ test('compactClipsForUsdz drops static tracks, strips redundant flat holds, and 
     assert.ok(Math.abs(t * 30 - Math.round(t * 30)) < 1e-5, `Expected integer frame for t=${t}`);
   }
 });
+
+test('compactClipsForUsdz preserves rapid single-frame quaternion turns', () => {
+  const times = [8.4, 8.433333, 8.466667];
+  const values = [
+    0.3423, 0.234, 0.075, 0.9069,
+    0.3501, 0.5352, -0.0769, 0.7649,
+    0.1869, -0.6641, 0.3033, 0.6574,
+  ];
+  const clip = new THREE.AnimationClip('Turn', 8.5, [
+    new THREE.QuaternionKeyframeTrack('Butterfly_Hero_01.quaternion', times, values),
+  ]);
+  const [compacted] = compactClipsForUsdz([clip], { snapFps: 30, motionFps: 15 });
+  assert.equal(compacted.tracks[0].times.length, 3, 'Rapid turn keyframe at 8.43s must be preserved');
+});

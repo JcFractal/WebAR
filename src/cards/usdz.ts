@@ -165,7 +165,8 @@ export function compactClipsForUsdz(
           keep.push(i);
           continue;
         }
-        if (track.times[i] - track.times[prevIdx] >= minDt - 1e-4) {
+        const sharpEps = prop === 'quaternion' ? 0.08 : eps * 40;
+        if (diffPrev >= sharpEps || diffNext >= sharpEps || track.times[i] - track.times[prevIdx] >= minDt - 1e-4) {
           keep.push(i);
         }
       }

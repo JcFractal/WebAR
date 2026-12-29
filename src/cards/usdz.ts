@@ -101,6 +101,99 @@ export function extendClipReadingHold(clips: THREE.AnimationClip[], targetDurati
   });
 }
 
+export interface CompactClipsOptions {
+  /** Target timecode FPS to snap timestamps onto integer frames (default 30). */
+  snapFps?: number;
+  /** Maximum sampling density during continuous motion (default 15 fps). */
+  motionFps?: number;
+  /** Position tolerance in meters for skipping flat/redundant keyframes (default 0.0005). */
+  posEps?: number;
+  /** Quaternion component tolerance for skipping flat/redundant keyframes (default 0.001). */
+  quatEps?: number;
+  /** Scale tolerance for skipping flat/redundant keyframes (default 0.0005). */
+  scaleEps?: number;
+}
+
+/**
+ * Compacts dense per-frame baked GLB AnimationClips for Apple Quick Look USDZ:
+ * - Drops completely static tracks so USDZ emits static `xformOp` instead of redundant `timeSamples`.
+ * - Removes redundant flat-hold keyframes while preserving exact motion start/end corner frames.
+ * - Snaps timestamps to integer `snapFps` frames so `USDZExporter` writes clean integer timecodes.
+ */
+export function compactClipsForUsdz(
+  clips: THREE.AnimationClip[],
+  opts: CompactClipsOptions = {},
+): THREE.AnimationClip[] {
+  const snapFps = opts.snapFps ?? 30;
+  const motionFps = opts.motionFps ?? 15;
+  const posEps = opts.posEps ?? 0.0005;
+  const quatEps = opts.quatEps ?? 0.001;
+  const scaleEps = opts.scaleEps ?? 0.0005;
+  const minDt = motionFps > 0 ? 1 / motionFps : 0;
+
+  return clips.map((clip) => {
+    const outTracks: THREE.KeyframeTrack[] = [];
+    for (const track of clip.tracks) {
+      const binding = THREE.PropertyBinding.parseTrackName(track.name);
+      const prop = binding.propertyName;
+      if (prop !== 'position' && prop !== 'quaternion' && prop !== 'scale') continue;
+      const stride = prop === 'quaternion' ? 4 : 3;
+      const eps = prop === 'quaternion' ? quatEps : prop === 'scale' ? scaleEps : posEps;
+      const n = track.times.length;
+      if (n === 0 || track.values.length < n * stride) continue;
+
+      let maxDelta = 0;
+      for (let i = 1; i < n; i++) {
+        for (let j = 0; j < stride; j++) {
+          const d = Math.abs(track.values[i * stride + j] - track.values[j]);
+          if (d > maxDelta) maxDelta = d;
+        }
+      }
+      if (maxDelta <= eps) continue;
+
+      const keep: number[] = [0];
+      for (let i = 1; i < n - 1; i++) {
+        const prevIdx = keep[keep.length - 1];
+        let diffPrev = 0;
+        let diffNext = 0;
+        for (let j = 0; j < stride; j++) {
+          diffPrev = Math.max(diffPrev, Math.abs(track.values[i * stride + j] - track.values[prevIdx * stride + j]));
+          diffNext = Math.max(diffNext, Math.abs(track.values[(i + 1) * stride + j] - track.values[i * stride + j]));
+        }
+        if (diffPrev <= eps && diffNext <= eps) continue;
+        if (diffPrev <= eps || diffNext <= eps) {
+          keep.push(i);
+          continue;
+        }
+        if (track.times[i] - track.times[prevIdx] >= minDt - 1e-4) {
+          keep.push(i);
+        }
+      }
+      if (n > 1) keep.push(n - 1);
+
+      const times: number[] = [];
+      const values: number[] = [];
+      let lastFrame = -1;
+      for (const idx of keep) {
+        const frame = Math.round(track.times[idx] * snapFps);
+        if (frame <= lastFrame) continue;
+        lastFrame = frame;
+        times.push(frame / snapFps);
+        for (let j = 0; j < stride; j++) values.push(track.values[idx * stride + j]);
+      }
+      if (times.length < 2) continue;
+
+      outTracks.push(
+        prop === 'quaternion'
+          ? new THREE.QuaternionKeyframeTrack(track.name, times, values)
+          : new THREE.VectorKeyframeTrack(track.name, times, values),
+      );
+    }
+    const snappedDuration = Math.round(clip.duration * snapFps) / snapFps;
+    return new THREE.AnimationClip(clip.name, snappedDuration, outTracks);
+  });
+}
+
 /** Max payload accepted by Vercel serverless `/api/usdz-relay` (4 MiB). */
 export const USDZ_HTTPS_RELAY_MAX_BYTES = 4 * 1024 * 1024;
 

@@ -7,6 +7,7 @@ import { createXrRenderer, overlayRootFor, readXrTestFlags } from '../xr/options
 import { findTextSurfaceMeshes } from '../cards/glb';
 import { createCardTextTexture, sanitizeCardText, type CardText, type CardTextHandle } from '../cards/textTexture';
 import {
+  compactClipsForUsdz,
   detectQuickLookSupport,
   exportAnimatedUsdz,
   extendClipReadingHold,
@@ -525,19 +526,28 @@ export function mountWishroomScene(container: HTMLElement, options: WishroomView
         const loader = new GLTFLoader();
         const url = cfg.quickLookGlbUrl ?? cfg.glbUrl!;
         const gltf = await loader.loadAsync(url);
-        tempRoot = new THREE.Group();
-        tempRoot.add(gltf.scene);
+        tempRoot = gltf.scene;
         bindLetterTextSurface(tempRoot, textHandle.texture, true);
-        const clips = gltf.animations ?? [];
+        const rawClips = gltf.animations ?? [];
         const targetSec = cfg.quickLookDurationSec ?? 36;
-        exportClips = cfg.quickLookGlbUrl ? clips : extendClipReadingHold(clips, targetSec);
+        const heldClips = cfg.quickLookGlbUrl ? rawClips : extendClipReadingHold(rawClips, targetSec);
+        // Evaluate rest pose at t = 0 before export (matches working ?card-spike pipeline).
+        if (heldClips.length > 0) {
+          const restMixer = new THREE.AnimationMixer(tempRoot);
+          for (const clip of heldClips) restMixer.clipAction(clip).play();
+          restMixer.setTime(0);
+          tempRoot.updateMatrixWorld(true);
+          restMixer.stopAllAction();
+          restMixer.uncacheRoot(tempRoot);
+        }
+        exportClips = compactClipsForUsdz(heldClips, { snapFps: 30, motionFps: 15 });
         exportRoot = tempRoot;
       } else {
         exportRoot = scaleGroup;
         exportClips = placeholderQuickLookClips;
       }
 
-      const result = await exportAnimatedUsdz(exportRoot, exportClips, 24);
+      const result = await exportAnimatedUsdz(exportRoot, exportClips, 30);
       if (disposed) {
         URL.revokeObjectURL(result.blobUrl);
         return;

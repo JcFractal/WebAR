@@ -143,6 +143,8 @@ if (greeting !== null) {
   void import('./greetings/recipient').then((m) => m.showGreeting(app, greeting.trim(), showGreetingError));
 } else if (params.has('card-spike')) {
   void import('./cards/spike').then((m) => mountWithLifecycle(() => m.showCardSpike(app)));
+} else if (params.has('ios-diag')) {
+  void import('./cards/iosDiag').then((m) => mountWithLifecycle(() => m.showIosDiagnostics(app)));
 } else if (params.has('create')) {
   void import('./greetings/creator').then((m) => m.showCreator(app));
 } else if (params.has('studio')) {

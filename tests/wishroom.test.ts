@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as THREE from 'three';
 import { inspectScene } from '../src/cards/glb.ts';
-import { extendClipReadingHold } from '../src/cards/usdz.ts';
+import { compactClipsForUsdz, extendClipReadingHold } from '../src/cards/usdz.ts';
 import { buildSequencedLoveLetter } from '../src/wishroom/sequencedPlaceholder.ts';
 import { AnimationSequencer } from '../src/wishroom/sequencer.ts';
 import { getTemplate, listTemplates, validateTemplateManifest } from '../src/wishroom/templates/registry.ts';
@@ -152,4 +152,29 @@ test('extendClipReadingHold stretches a 28s Grand clip to 36s while holding the 
   assert.ok(Math.abs(t.values[t.values.length - 3] - 0) < 1e-5);
   assert.ok(Math.abs(t.values[t.values.length - 2] - 0.23) < 1e-5);
   assert.ok(Math.abs(t.values[t.values.length - 1] - 0.03) < 1e-5);
+});
+
+test('compactClipsForUsdz drops static tracks, strips redundant flat holds, and snaps timestamps to integer 30fps frames', () => {
+  const times: number[] = [];
+  const staticVals: number[] = [];
+  const animVals: number[] = [];
+  // 3 seconds at 30fps (91 frames): flat hold 0..1s, linear rise 1..2s, flat hold 2..3s
+  for (let f = 0; f <= 90; f++) {
+    times.push(f / 30);
+    staticVals.push(1, 2, 3);
+    const y = f <= 30 ? 0 : f >= 60 ? 1 : (f - 30) / 30;
+    animVals.push(0, y, 0);
+  }
+  const clip = new THREE.AnimationClip('Test', 3, [
+    new THREE.VectorKeyframeTrack('StaticNode.position', times, staticVals),
+    new THREE.VectorKeyframeTrack('MovingNode.position', times, animVals),
+  ]);
+  const [compacted] = compactClipsForUsdz([clip], { snapFps: 30, motionFps: 15 });
+  assert.equal(compacted.tracks.length, 1, 'Static track should be dropped');
+  assert.equal(compacted.tracks[0].name, 'MovingNode.position');
+  assert.ok(compacted.tracks[0].times.length < 25, 'Flat holds should be stripped');
+  // Every snapped timestamp * 30 must be an exact integer frame
+  for (const t of compacted.tracks[0].times) {
+    assert.ok(Math.abs(t * 30 - Math.round(t * 30)) < 1e-5, `Expected integer frame for t=${t}`);
+  }
 });

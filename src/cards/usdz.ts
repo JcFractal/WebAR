@@ -184,11 +184,14 @@ export function compactClipsForUsdz(
       }
       if (times.length < 2) continue;
 
-      outTracks.push(
+      const outTrack =
         prop === 'quaternion'
           ? new THREE.QuaternionKeyframeTrack(track.name, times, values)
-          : new THREE.VectorKeyframeTrack(track.name, times, values),
-      );
+          : new THREE.VectorKeyframeTrack(track.name, times, values);
+      // KeyframeTrack stores times as Float32Array by default, which causes (frame/30)*30
+      // to drift (e.g. 994.0001) in USDZExporter. Keep Float64 precision for exact integer timecodes.
+      outTrack.times = Float64Array.from(times) as unknown as Float32Array;
+      outTracks.push(outTrack);
     }
     const snappedDuration = Math.round(clip.duration * snapFps) / snapFps;
     return new THREE.AnimationClip(clip.name, snappedDuration, outTracks);

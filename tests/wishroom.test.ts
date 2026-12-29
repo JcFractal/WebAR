@@ -192,3 +192,11 @@ test('compactClipsForUsdz preserves rapid single-frame quaternion turns', () => 
   const [compacted] = compactClipsForUsdz([clip], { snapFps: 30, motionFps: 15 });
   assert.equal(compacted.tracks[0].times.length, 3, 'Rapid turn keyframe at 8.43s must be preserved');
 });
+
+test('compactClipsForUsdz keeps Float64 timestamps so USDZExporter writes exact integer timecodes', () => {
+  const clip = new THREE.AnimationClip('Long', 36, [
+    new THREE.VectorKeyframeTrack('Node.position', [0, 994 / 30, 36], [0, 0, 0, 0, 1, 0, 0, 2, 0]),
+  ]);
+  const [compacted] = compactClipsForUsdz([clip], { snapFps: 30, motionFps: 15 });
+  assert.equal((compacted.tracks[0].times[1] * 30).toPrecision(7), '994.0000');
+});

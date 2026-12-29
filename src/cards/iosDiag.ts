@@ -85,7 +85,7 @@ function makeArLink(label: string): HTMLAnchorElement {
 export function showIosDiagnostics(app: HTMLElement): () => void {
   const ql = detectQuickLookSupport();
   const loader = new GLTFLoader();
-  const blobUrls: string[] = [];
+  const stageBlobUrls = new Map<string, string>();
   const logEntries: Record<string, string> = {};
 
   const stages: DiagStage[] = [
@@ -209,7 +209,9 @@ export function showIosDiagnostics(app: HTMLElement): () => void {
       try {
         const { root, clips, fps, filename } = await stage.build();
         const res = await exportAnimatedUsdz(root, clips, fps);
-        blobUrls.push(res.blobUrl);
+        const prevBlobUrl = stageBlobUrls.get(stage.id);
+        if (prevBlobUrl) URL.revokeObjectURL(prevBlobUrl);
+        stageBlobUrls.set(stage.id, res.blobUrl);
 
         const files = unzipSync(new Uint8Array(await res.blob.arrayBuffer()));
         const usdaBytes = files['model.usda']?.byteLength ?? 0;
@@ -275,6 +277,7 @@ export function showIosDiagnostics(app: HTMLElement): () => void {
   app.append(shell);
 
   return () => {
-    for (const u of blobUrls) URL.revokeObjectURL(u);
+    for (const u of stageBlobUrls.values()) URL.revokeObjectURL(u);
+    stageBlobUrls.clear();
   };
 }

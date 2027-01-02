@@ -228,7 +228,16 @@ export async function exportAnimatedUsdz(
   // `def Xform "Scene"` inside `/Root/Scenes/Scene` (Quick Look's sceneLibrary root).
   const prevName = root.name;
   const needsRootRename = !('isScene' in root && root.isScene) && prevName === 'Scene';
-  if (needsRootRename) root.name = 'CardSceneRoot';
+  if (needsRootRename) {
+    const used = new Set<string>();
+    root.traverse((obj) => {
+      if (obj !== root && obj.name) used.add(obj.name);
+    });
+    let candidate = 'CardSceneRoot';
+    let suffix = 1;
+    while (used.has(candidate)) candidate = `CardSceneRoot_${suffix++}`;
+    root.name = candidate;
+  }
   let arrayBuffer: Uint8Array<ArrayBuffer>;
   try {
     arrayBuffer = await exporter.parseAsync(root, {

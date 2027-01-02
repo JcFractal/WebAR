@@ -424,19 +424,52 @@ export function showIosDiagnosticsV2(app: HTMLElement): () => void {
   pickerRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;';
   const pickerBlobLink = makeArLink('Open Local GLB in AR (Blob)');
   pickerBlobLink.hidden = true;
+  const pickerHttpsBtn = document.createElement('button');
+  pickerHttpsBtn.type = 'button';
+  pickerHttpsBtn.textContent = 'Prepare HTTPS USDZ';
+  pickerHttpsBtn.hidden = true;
+  pickerHttpsBtn.style.cssText =
+    'padding:10px 14px;border-radius:999px;border:1px solid #8a5a18;background:#fff;color:#8a5a18;font-weight:600;font-size:14px;cursor:pointer;';
   const pickerHttpsLink = makeArLink('Open Local GLB in AR (HTTPS)', '#8a5a18');
   pickerHttpsLink.hidden = true;
-  pickerRow.append(pickerBlobLink, pickerHttpsLink);
+  pickerRow.append(pickerBlobLink, pickerHttpsBtn, pickerHttpsLink);
 
   const pickerMeta = document.createElement('div');
   pickerMeta.style.cssText = 'margin-top:10px;font-size:12px;font-family:ui-monospace,monospace;color:#523e42;';
+
+  let lastLocalExport: { blob: Blob; filename: string; key: string; baseSummary: string } | null = null;
+
+  pickerHttpsBtn.addEventListener('click', async () => {
+    if (!lastLocalExport) return;
+    pickerHttpsBtn.disabled = true;
+    pickerHttpsBtn.textContent = 'Uploading…';
+    try {
+      const up = await uploadUsdzToHttpsRelay(lastLocalExport.blob, lastLocalExport.filename);
+      pickerHttpsLink.href = up.url;
+      pickerHttpsLink.download = lastLocalExport.filename;
+      pickerHttpsLink.hidden = false;
+      const summary = `${lastLocalExport.baseSummary} | HTTPS relay: ready (${Math.round(up.ms)} ms)`;
+      pickerMeta.textContent = summary;
+      logEntries[lastLocalExport.key] = summary;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const summary = `${lastLocalExport.baseSummary} | HTTPS relay failed: ${msg}`;
+      pickerMeta.textContent = summary;
+      logEntries[lastLocalExport.key] = summary;
+    } finally {
+      pickerHttpsBtn.disabled = false;
+      pickerHttpsBtn.textContent = 'Prepare HTTPS USDZ';
+    }
+  });
 
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
     pickerMeta.textContent = `Loading ${file.name}…`;
     pickerBlobLink.hidden = true;
+    pickerHttpsBtn.hidden = true;
     pickerHttpsLink.hidden = true;
+    lastLocalExport = null;
     try {
       const buf = await file.arrayBuffer();
       const gltf = await loader.parseAsync(buf, '');
@@ -458,20 +491,15 @@ export function showIosDiagnosticsV2(app: HTMLElement): () => void {
       pickerBlobLink.download = outName;
       pickerBlobLink.hidden = false;
 
+      const baseSummary = `${file.name} -> USDZ ${fmtSize(res.bytes)} | model.usda ${fmtSize(info.usdaBytes)} | ${info.timeSampleBlocks} exported tracks | ${info.authoredSamples.toLocaleString()} authored keys | ${info.startTimeCode ?? 0}..${info.endTimeCode ?? 0}@${info.fps ?? 30}fps | nestedScene:${info.hasNestedScene ? 'YES' : 'no'} | ${Math.round(res.ms)} ms`;
       let httpsNote = 'HTTPS relay: skipped (>4 MB)';
       if (res.bytes <= USDZ_HTTPS_RELAY_MAX_BYTES) {
-        try {
-          const up = await uploadUsdzToHttpsRelay(res.blob, outName);
-          pickerHttpsLink.href = up.url;
-          pickerHttpsLink.download = outName;
-          pickerHttpsLink.hidden = false;
-          httpsNote = `HTTPS relay: ready (${Math.round(up.ms)} ms)`;
-        } catch (err) {
-          httpsNote = `HTTPS relay failed: ${err instanceof Error ? err.message : String(err)}`;
-        }
+        pickerHttpsBtn.hidden = false;
+        lastLocalExport = { blob: res.blob, filename: outName, key: `local:${file.name}`, baseSummary };
+        httpsNote = 'HTTPS relay: opt-in (tap Prepare HTTPS USDZ)';
       }
 
-      const summary = `${file.name} -> USDZ ${fmtSize(res.bytes)} | model.usda ${fmtSize(info.usdaBytes)} | ${info.timeSampleBlocks} exported tracks | ${info.authoredSamples.toLocaleString()} authored keys | ${info.startTimeCode ?? 0}..${info.endTimeCode ?? 0}@${info.fps ?? 30}fps | nestedScene:${info.hasNestedScene ? 'YES' : 'no'} | ${Math.round(res.ms)} ms | ${httpsNote}`;
+      const summary = `${baseSummary} | ${httpsNote}`;
       pickerMeta.textContent = summary;
       logEntries[`local:${file.name}`] = summary;
     } catch (err) {

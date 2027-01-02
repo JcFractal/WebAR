@@ -131,7 +131,7 @@ export function compactClipsForUsdz(
   const scaleEps = opts.scaleEps ?? 0.0005;
   const minDt = motionFps > 0 ? 1 / motionFps : 0;
 
-  return clips.map((clip) => {
+  return normalizeClipsForUsdz(clips, snapFps).map((clip) => {
     const outTracks: THREE.KeyframeTrack[] = [];
     for (const track of clip.tracks) {
       const binding = THREE.PropertyBinding.parseTrackName(track.name);

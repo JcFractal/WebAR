@@ -45,11 +45,31 @@ export interface SceneVariantConfig {
   id: SceneVariantId;
   label: string;
   summary: string;
+  /** Customer-facing edition distinctions (e.g. rose count, spatial scale). */
+  editionMeta?: {
+    rosesLabel: string;
+    footprintLabel: string;
+    highlight: string;
+  };
+  /** Optional edition-specific still render for storefront cards and detail previews. */
+  previewImage?: string;
   /** Uniform root scale applied to the entire scene before user AR scaling. */
   rootScale: number;
   assemblyMode: SceneAssemblyMode;
-  /** Used when assemblyMode === 'self-contained'. */
+  /** Primary cinematic GLB when assemblyMode === 'self-contained'. */
   glbUrl?: string;
+  /** Optional seamless looping ambient GLB swapped in once the cinematic sequence completes. */
+  ambientGlbUrl?: string;
+  /** Optional dedicated Quick Look GLB with extended reading hold for iPhone AR. */
+  quickLookGlbUrl?: string;
+  /** Optional storytelling event cue manifest JSON for future narration and SFX sync. */
+  timelineUrl?: string;
+  /** Named clip for the primary cinematic reveal (defaults to first clip). */
+  cinematicClipName?: string;
+  /** Named clip for the seamless looping ambient stage (defaults to first clip). */
+  ambientClipName?: string;
+  /** Target duration (seconds) for iPhone Quick Look reading hold when extending a cinematic clip. */
+  quickLookDurationSec?: number;
   /** Used when assemblyMode === 'modular' (Antigravity modular asset assembly). */
   assets?: ModularAssetPlacement[];
   /** Sequencing rules applied to clips on a self-contained or placeholder scene. */

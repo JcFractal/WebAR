@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0",
+  "collection": "Wishroom \u2014 Paper Magic Valentine's Collection (Batch 07 V2)",
+  "fps": 30,
+  "cinematic_duration_sec": 28.0,
+  "quicklook_extended_duration_sec": 36.0,
+  "ambient_loop_duration_sec": 8.0,
+  "emotional_arc": [
+    "Curiosity",
+    "Anticipation",
+    "Surprise",
+    "Wonder",
+    "Intimacy"
+  ],
+  "audio_note": "Machine-readable storytelling event cue manifest for future narration, music, and SFX synchronization. No audio assets are generated or embedded in Batch 07.",
+  "cues": [
+    {
+      "id": "butterfly_arrival",
+      "act": "Curiosity",
+      "time_sec": 0.0,
+      "end_sec": 5.0,
+      "frame": 0,
+      "description": "Sealed burgundy envelope sits alone; hero butterfly enters from upper-left in an irregular, curious descending arc.",
+      "suggested_audio_cue": "Soft harp shimmer + delicate papery wing flutter fades in."
+    },
+    {
+      "id": "butterfly_landing",
+      "act": "Curiosity",
+      "time_sec": 5.0,
+      "end_sec": 5.3,
+      "frame": 150,
+      "description": "Hero butterfly settles softly onto the upper rim of the sealed burgundy envelope.",
+      "suggested_audio_cue": "Whisper-light cardstock tap as butterfly perches."
+    },
+    {
+      "id": "butterfly_resting",
+      "act": "Anticipation",
+      "time_sec": 5.0,
+      "end_sec": 8.0,
+      "frame": 150,
+      "description": "Quiet 3-second moment: butterfly rests gently breathing its wings while 3 innermost rosebuds subtly peek near the envelope base.",
+      "suggested_audio_cue": "Intimate held strings + faint magical sparkle pulse on bud emergence (5.6 s)."
+    },
+    {
+      "id": "seal_release",
+      "act": "Surprise",
+      "time_sec": 8.0,
+      "end_sec": 10.65,
+      "frame": 240,
+      "description": "Embossed champagne-gold wax seal pops cleanly off the flap tip and glides beside the front-right base.",
+      "suggested_audio_cue": "Crisp wax-seal pop + warm golden chime."
+    },
+    {
+      "id": "envelope_opening",
+      "act": "Surprise",
+      "time_sec": 8.2,
+      "end_sec": 11.4,
+      "frame": 246,
+      "description": "Burgundy envelope flap creeps open slowly (8.20-8.75 s) then opens fully to -182 deg revealing the dusty-blush inner liner.",
+      "suggested_audio_cue": "Gentle heavy cardstock crease unfolding."
+    },
+    {
+      "id": "startled_butterfly_takeoff",
+      "act": "Surprise",
+      "time_sec": 8.22,
+      "end_sec": 11.6,
+      "frame": 247,
+      "description": "Reacting immediately to the flap's first movement, hero butterfly jolts upward with rapid wingbeats and sudden burst acceleration clear of the flap into wide exploration.",
+      "suggested_audio_cue": "Rapid startled flutter burst + playful ascending flute trill."
+    },
+    {
+      "id": "letter_reveal",
+      "act": "Awakening",
+      "time_sec": 12.0,
+      "end_sec": 16.6,
+      "frame": 360,
+      "description": "Ivory love letter slides straight upward out of the pocket (12.0-14.3 s) and rotates 90 deg upright into its elevated hero reading position (`LetterTextSurface` unobstructed).",
+      "suggested_audio_cue": "Warm cello swell + silky paper slide."
+    },
+    {
+      "id": "first_rose_bloom",
+      "act": "Awakening",
+      "time_sec": 12.6,
+      "end_sec": 18.0,
+      "frame": 378,
+      "description": "Central centerpiece hero roses (Burgundy, Dusty Blush, Champagne Ivory), unfolding sage leaves, and blossom clusters bloom in staggered outward waves.",
+      "suggested_audio_cue": "Cascading soft origami rustles + romantic piano arpeggio."
+    },
+    {
+      "id": "garden_expansion",
+      "act": "Wonder",
+      "time_sec": 18.0,
+      "end_sec": 21.5,
+      "frame": 540,
+      "description": "Asymmetrical middle-layer floral clusters, tall stemmed roses, and sequential 4-segment golden botanical branches unfold; additional butterflies emerge.",
+      "suggested_audio_cue": "Orchestral warmth broadens spatially; soft metallic shimmer on gold branches."
+    },
+    {
+      "id": "transformation_climax",
+      "act": "Wonder",
+      "time_sec": 21.5,
+      "end_sec": 24.0,
+      "frame": 645,
+      "description": "Full enchanted paper sanctuary crescendo: outer butterflies sweep across the 3-4 m space, origami hearts rise, drifting petals fill the air, and rear 2.5D foliage completes the silhouette.",
+      "suggested_audio_cue": "Lush romantic crescendo with gentle glockenspiel / wind-chime sparkle."
+    },
+    {
+      "id": "final_reading_state",
+      "act": "Intimacy",
+      "time_sec": 24.0,
+      "end_sec": 28.0,
+      "frame": 720,
+      "description": "Complete living garden holds serenely around the rock-solid readable personalized love letter (extended to 36.0 s in QuickLook V2 export).",
+      "suggested_audio_cue": "Intimate warm music bed settles softly beneath optional voice narration."
+    },
+    {
+      "id": "ambient_loop_transition",
+      "act": "Intimacy",
+      "time_sec": 28.0,
+      "end_sec": 36.0,
+      "frame": 840,
+      "description": "Recommended handoff point in Three.js WebAR to crossfade/swap seamlessly into the continuous 8.0-second `Wishroom_Valentine_*_Ambient_V2.glb` loop.",
+      "suggested_audio_cue": "Seamless looping ambient garden bed."
+    }
+  ]
+}

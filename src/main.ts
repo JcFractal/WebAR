@@ -143,6 +143,10 @@ if (greeting !== null) {
   void import('./greetings/recipient').then((m) => m.showGreeting(app, greeting.trim(), showGreetingError));
 } else if (params.has('card-spike')) {
   void import('./cards/spike').then((m) => mountWithLifecycle(() => m.showCardSpike(app)));
+} else if (params.has('ios-diag')) {
+  void import('./cards/iosDiag').then((m) => mountWithLifecycle(() => m.showIosDiagnostics(app)));
+} else if (params.has('ios-diag2')) {
+  void import('./cards/iosDiag2').then((m) => mountWithLifecycle(() => m.showIosDiagnosticsV2(app)));
 } else if (params.has('create')) {
   void import('./greetings/creator').then((m) => m.showCreator(app));
 } else if (params.has('studio')) {
@@ -165,7 +169,8 @@ if (greeting !== null) {
   void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomPersonalize(app, id, variant)));
 } else if (params.has('card')) {
   const id = (params.get('card') ?? 'love-letter').trim();
-  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomDetail(app, id)));
+  const variant = params.get('variant');
+  void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomDetail(app, id, variant)));
 } else if (params.has('collection')) {
   void import('./wishroom/app').then((m) => mountWithLifecycle(() => m.showWishroomCollection(app)));
 } else {

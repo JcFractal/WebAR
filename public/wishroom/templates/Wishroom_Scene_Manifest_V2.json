@@ -1,0 +1,2228 @@
+{
+  "schema_version": "2.0",
+  "collection": "Wishroom \u2014 Paper Magic Valentine's Collection (Batch 07 Cinematic V2)",
+  "coordinate_system": "glTF 2.0 Y-up, metric meters, origin at bottom-center (0, 0, 0), recipient faces from +Z toward -Z",
+  "runtime_text_contract": {
+    "mesh_node_name": "LetterTextSurface",
+    "material_name": "Mat_LetterTextSurface",
+    "surface_dimensions_m": [
+      0.149,
+      0.2333
+    ],
+    "uv_orientation": "BL(0,0), BR(1,0), TR(1,1), TL(0,1) \u2014 standard Three.js CanvasTexture (flipY=true)",
+    "final_world_center_gltf_m": [
+      0.0,
+      0.229,
+      0.0302
+    ],
+    "readable_from_sec": 16.6
+  },
+  "timeline_manifest": "Documentation/Wishroom_Cinematic_Timeline_V2.json",
+  "variants": {
+    "Standard": {
+      "cinematic_glb": "Exports/GLB/Wishroom_Valentine_Standard_Cinematic_V2.glb",
+      "quicklook_extended_glb": "Exports/GLB/Wishroom_Valentine_Standard_QuickLook_V2.glb",
+      "ambient_loop_glb": "Exports/GLB/Wishroom_Valentine_Standard_Ambient_V2.glb",
+      "cinematic_clip": "Wishroom_Valentine_Cinematic_V2",
+      "ambient_clip": "Wishroom_Valentine_Ambient_V2",
+      "duration_sec": 28.0,
+      "quicklook_duration_sec": 36.0,
+      "ambient_duration_sec": 8.0,
+      "footprint_m_approx": "2.2 x 1.6 m",
+      "entries": [
+        {
+          "id": "LoveLetter_Centerpiece",
+          "layer": 1,
+          "category": "hero_letter",
+          "glb_asset": "Exports/GLB/LoveLetter_Reveal.glb",
+          "position_gltf_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.08,
+          "seal_release_sec": 8.0,
+          "flap_open_sec": 8.2,
+          "letter_rise_sec": 12.0,
+          "letter_readable_sec": 16.6,
+          "playback": "once_clamp",
+          "runtime_text_node": "LetterTextSurface",
+          "runtime_text_material": "Mat_LetterTextSurface"
+        },
+        {
+          "id": "Butterfly_Hero_01",
+          "layer": 1,
+          "category": "hero_butterfly",
+          "glb_asset": "Exports/GLB/Butterfly_Landing_Takeoff_V2.glb",
+          "perch_pos_gltf_m": [
+            -0.0734,
+            0.2084,
+            -0.0056
+          ],
+          "arrival_sec": 0.0,
+          "landing_sec": 5.0,
+          "startled_takeoff_sec": 8.22,
+          "free_flight_sec": 11.6,
+          "playback": "cinematic_then_ambient_loop"
+        },
+        {
+          "id": "HeroRose_C01",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Rose_Burgundy_Bloom.glb",
+          "position_gltf_m": [
+            -0.2,
+            0.0,
+            0.05
+          ],
+          "scale": 1.1,
+          "early_bud_sec": 5.6,
+          "bloom_start_sec": 12.6,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C02",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Rose_DustyBlush_Bloom.glb",
+          "position_gltf_m": [
+            0.21,
+            0.0,
+            0.04
+          ],
+          "scale": 1.04,
+          "early_bud_sec": 6.1,
+          "bloom_start_sec": 13.0,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C03",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/Rose_ChampagneIvory_Bloom.glb",
+          "position_gltf_m": [
+            -0.12,
+            0.0,
+            0.13
+          ],
+          "scale": 0.88,
+          "early_bud_sec": 6.6,
+          "bloom_start_sec": 13.4,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C04",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Rose_Burgundy_Bloom.glb",
+          "position_gltf_m": [
+            0.12,
+            0.0,
+            0.14
+          ],
+          "scale": 0.9,
+          "early_bud_sec": null,
+          "bloom_start_sec": 13.8,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C05",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/Rose_ChampagneIvory_Bloom.glb",
+          "position_gltf_m": [
+            -0.3,
+            0.02,
+            -0.08
+          ],
+          "scale": 1.06,
+          "early_bud_sec": null,
+          "bloom_start_sec": 14.3,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C06",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Rose_Burgundy_Bloom.glb",
+          "position_gltf_m": [
+            0.32,
+            0.02,
+            -0.07
+          ],
+          "scale": 1.08,
+          "early_bud_sec": null,
+          "bloom_start_sec": 14.7,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "StemRose_M01",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "DustyBlush",
+          "stem_height_type": "mid",
+          "position_gltf_m": [
+            -0.36,
+            0.0,
+            -0.22
+          ],
+          "scale": 1.04,
+          "start_delay_sec": 15.4,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M02",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "Burgundy",
+          "stem_height_type": "tall",
+          "position_gltf_m": [
+            -0.24,
+            0.0,
+            -0.34
+          ],
+          "scale": 1.14,
+          "start_delay_sec": 16.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M03",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "ChampagneIvory",
+          "stem_height_type": "short",
+          "position_gltf_m": [
+            -0.48,
+            0.0,
+            -0.02
+          ],
+          "scale": 0.94,
+          "start_delay_sec": 16.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M04",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "ChampagneIvory",
+          "stem_height_type": "tall",
+          "position_gltf_m": [
+            0.28,
+            0.0,
+            -0.32
+          ],
+          "scale": 1.1,
+          "start_delay_sec": 15.8,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M05",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "Burgundy",
+          "stem_height_type": "mid",
+          "position_gltf_m": [
+            0.42,
+            0.0,
+            -0.18
+          ],
+          "scale": 1.02,
+          "start_delay_sec": 16.4,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M06",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "DustyBlush",
+          "stem_height_type": "short",
+          "position_gltf_m": [
+            0.52,
+            0.0,
+            0.02
+          ],
+          "scale": 0.9,
+          "start_delay_sec": 17.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "LeafCluster_C01",
+          "layer": 1,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            -0.28,
+            0.004,
+            0.1
+          ],
+          "scale": 1.05,
+          "start_delay_sec": 12.2,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_C02",
+          "layer": 1,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            0.29,
+            0.004,
+            0.09
+          ],
+          "scale": 1.02,
+          "start_delay_sec": 12.6,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_M01",
+          "layer": 2,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            -0.54,
+            0.004,
+            -0.14
+          ],
+          "scale": 1.18,
+          "start_delay_sec": 15.8,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_M02",
+          "layer": 2,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            0.56,
+            0.004,
+            -0.12
+          ],
+          "scale": 1.16,
+          "start_delay_sec": 16.2,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "GoldBranch_01",
+          "layer": 2,
+          "category": "sequential_gold_branch",
+          "position_gltf_m": [
+            -0.34,
+            0.0,
+            -0.3
+          ],
+          "scale": 1.15,
+          "start_delay_sec": 16.2,
+          "playback": "sequential_reveal_then_sway"
+        },
+        {
+          "id": "GoldBranch_02",
+          "layer": 2,
+          "category": "sequential_gold_branch",
+          "position_gltf_m": [
+            0.36,
+            0.0,
+            -0.32
+          ],
+          "scale": 1.12,
+          "start_delay_sec": 16.8,
+          "playback": "sequential_reveal_then_sway"
+        },
+        {
+          "id": "Bot_Blossom_01",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "BlossomCluster",
+          "glb_asset": "Exports/GLB/Botanical_BlossomCluster_Sway.glb",
+          "position_gltf_m": [
+            -0.25,
+            0.0,
+            0.15
+          ],
+          "scale": 0.92,
+          "start_delay_sec": 13.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_Blossom_02",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "BlossomCluster",
+          "glb_asset": "Exports/GLB/Botanical_BlossomCluster_Sway.glb",
+          "position_gltf_m": [
+            0.27,
+            0.0,
+            0.14
+          ],
+          "scale": 0.9,
+          "start_delay_sec": 14.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_GoldSp_01",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "GoldSprig",
+          "glb_asset": "Exports/GLB/Botanical_GoldSprig_Sway.glb",
+          "position_gltf_m": [
+            -0.38,
+            0.0,
+            -0.04
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 14.8,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_GoldSp_02",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "GoldSprig",
+          "glb_asset": "Exports/GLB/Botanical_GoldSprig_Sway.glb",
+          "position_gltf_m": [
+            0.4,
+            0.0,
+            -0.06
+          ],
+          "scale": 1.06,
+          "start_delay_sec": 15.2,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_LeafA_01",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "LeafStemA",
+          "glb_asset": "Exports/GLB/Botanical_LeafStemA_Sway.glb",
+          "position_gltf_m": [
+            -0.18,
+            0.0,
+            -0.26
+          ],
+          "scale": 1.12,
+          "start_delay_sec": 15.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_LeafA_02",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "LeafStemA",
+          "glb_asset": "Exports/GLB/Botanical_LeafStemA_Sway.glb",
+          "position_gltf_m": [
+            0.2,
+            0.0,
+            -0.28
+          ],
+          "scale": 1.1,
+          "start_delay_sec": 16.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Butterfly_02",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Graceful",
+          "seed": 811,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Graceful_V2.glb",
+          "orbit_center_gltf_m": [
+            -0.25,
+            0.72,
+            -0.18
+          ],
+          "start_delay_sec": 18.4,
+          "playback": "loop"
+        },
+        {
+          "id": "Butterfly_03",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Curious",
+          "seed": 822,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Curious_V2.glb",
+          "orbit_center_gltf_m": [
+            0.3,
+            0.84,
+            -0.14
+          ],
+          "start_delay_sec": 19.4,
+          "playback": "loop"
+        },
+        {
+          "id": "Butterfly_04",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Graceful",
+          "seed": 833,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Graceful_V2.glb",
+          "orbit_center_gltf_m": [
+            0.02,
+            0.68,
+            -0.26
+          ],
+          "start_delay_sec": 20.4,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_01",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "ChampagneGold",
+          "glb_asset": "Exports/GLB/Heart_ChampagneGold_Float.glb",
+          "position_gltf_m": [
+            -0.52,
+            0.52,
+            -0.16
+          ],
+          "scale": 1.04,
+          "start_delay_sec": 18.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_02",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Heart_Burgundy_Float.glb",
+          "position_gltf_m": [
+            0.56,
+            0.58,
+            -0.18
+          ],
+          "scale": 1.14,
+          "start_delay_sec": 19.3,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_03",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Heart_DustyBlush_Float.glb",
+          "position_gltf_m": [
+            -0.3,
+            0.78,
+            -0.42
+          ],
+          "scale": 0.84,
+          "start_delay_sec": 19.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_04",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "ChampagneGold",
+          "glb_asset": "Exports/GLB/Heart_ChampagneGold_Float.glb",
+          "position_gltf_m": [
+            0.32,
+            0.82,
+            -0.44
+          ],
+          "scale": 0.92,
+          "start_delay_sec": 20.3,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_05",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Heart_Burgundy_Float.glb",
+          "position_gltf_m": [
+            -0.92,
+            0.68,
+            -0.24
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 20.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_06",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Heart_DustyBlush_Float.glb",
+          "position_gltf_m": [
+            0.96,
+            0.72,
+            -0.28
+          ],
+          "scale": 1.1,
+          "start_delay_sec": 21.3,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_01",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            0.54,
+            0.28,
+            0.006
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 19.0,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_02",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            0.791,
+            0.994,
+            -0.241
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 19.45,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_03",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            1.081,
+            0.586,
+            -0.129
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 19.9,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_04",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            0.413,
+            1.3,
+            -0.368
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 20.35,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_05",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            0.514,
+            0.892,
+            -0.581
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 20.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_06",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            0.704,
+            0.484,
+            -0.729
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 21.25,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_07",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            -0.013,
+            1.198,
+            -0.515
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 21.7,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_08",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            0.052,
+            0.79,
+            -0.724
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 22.15,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_09",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            -0.195,
+            0.382,
+            -0.921
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 22.6,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_10",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            -0.396,
+            1.096,
+            -0.383
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 19.0,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_11",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            -0.454,
+            0.688,
+            -0.616
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 19.45,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_12",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            -0.971,
+            0.28,
+            -0.459
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 19.9,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_13",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            -0.549,
+            0.994,
+            -0.116
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 20.35,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_14",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            -0.792,
+            0.586,
+            -0.237
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 20.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Card25D_Rear_01",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageA",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            0.827,
+            0.0,
+            -0.526
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 19.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_02",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_GoldSprig",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            0.722,
+            0.0,
+            -0.946
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 20.15,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_03",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageB",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            0.201,
+            0.14,
+            -0.913
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 20.7,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_04",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_IvoryBlossoms",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -0.256,
+            0.0,
+            -1.121
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 21.25,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_05",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageA",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -0.566,
+            0.0,
+            -0.776
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 21.8,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_06",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_GoldSprig",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -1.056,
+            0.14,
+            -0.627
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 22.35,
+          "playback": "grow_then_sway"
+        }
+      ]
+    },
+    "Grand": {
+      "cinematic_glb": "Exports/GLB/Wishroom_Valentine_Grand_Cinematic_V2.glb",
+      "ambient_loop_glb": "Exports/GLB/Wishroom_Valentine_Grand_Ambient_V2.glb",
+      "cinematic_clip": "Wishroom_Valentine_Cinematic_V2",
+      "ambient_clip": "Wishroom_Valentine_Ambient_V2",
+      "duration_sec": 28.0,
+      "ambient_duration_sec": 8.0,
+      "footprint_m_approx": "3.6 x 2.6 m",
+      "entries": [
+        {
+          "id": "LoveLetter_Centerpiece",
+          "layer": 1,
+          "category": "hero_letter",
+          "glb_asset": "Exports/GLB/LoveLetter_Reveal.glb",
+          "position_gltf_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.08,
+          "seal_release_sec": 8.0,
+          "flap_open_sec": 8.2,
+          "letter_rise_sec": 12.0,
+          "letter_readable_sec": 16.6,
+          "playback": "once_clamp",
+          "runtime_text_node": "LetterTextSurface",
+          "runtime_text_material": "Mat_LetterTextSurface"
+        },
+        {
+          "id": "Butterfly_Hero_01",
+          "layer": 1,
+          "category": "hero_butterfly",
+          "glb_asset": "Exports/GLB/Butterfly_Landing_Takeoff_V2.glb",
+          "perch_pos_gltf_m": [
+            -0.0734,
+            0.2084,
+            -0.0056
+          ],
+          "arrival_sec": 0.0,
+          "landing_sec": 5.0,
+          "startled_takeoff_sec": 8.22,
+          "free_flight_sec": 11.6,
+          "playback": "cinematic_then_ambient_loop"
+        },
+        {
+          "id": "HeroRose_C01",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Rose_Burgundy_Bloom.glb",
+          "position_gltf_m": [
+            -0.19,
+            0.0,
+            0.06
+          ],
+          "scale": 1.12,
+          "early_bud_sec": 5.6,
+          "bloom_start_sec": 12.6,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C02",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Rose_DustyBlush_Bloom.glb",
+          "position_gltf_m": [
+            0.2,
+            0.0,
+            0.05
+          ],
+          "scale": 1.06,
+          "early_bud_sec": 6.1,
+          "bloom_start_sec": 13.0,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C03",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/Rose_ChampagneIvory_Bloom.glb",
+          "position_gltf_m": [
+            -0.11,
+            0.0,
+            0.14
+          ],
+          "scale": 0.92,
+          "early_bud_sec": 6.6,
+          "bloom_start_sec": 13.4,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C04",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Rose_Burgundy_Bloom.glb",
+          "position_gltf_m": [
+            0.11,
+            0.0,
+            0.14
+          ],
+          "scale": 0.94,
+          "early_bud_sec": null,
+          "bloom_start_sec": 13.8,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C05",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/Rose_ChampagneIvory_Bloom.glb",
+          "position_gltf_m": [
+            -0.28,
+            0.02,
+            -0.07
+          ],
+          "scale": 1.08,
+          "early_bud_sec": null,
+          "bloom_start_sec": 14.3,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C06",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Rose_Burgundy_Bloom.glb",
+          "position_gltf_m": [
+            0.3,
+            0.02,
+            -0.06
+          ],
+          "scale": 1.1,
+          "early_bud_sec": null,
+          "bloom_start_sec": 14.7,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "HeroRose_C07",
+          "layer": 1,
+          "category": "hero_rose_15petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Rose_DustyBlush_Bloom.glb",
+          "position_gltf_m": [
+            -0.01,
+            0.0,
+            0.17
+          ],
+          "scale": 0.86,
+          "early_bud_sec": null,
+          "bloom_start_sec": 15.1,
+          "playback": "once_then_open_idle"
+        },
+        {
+          "id": "StemRose_M01",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "DustyBlush",
+          "stem_height_type": "mid",
+          "position_gltf_m": [
+            -0.36,
+            0.0,
+            -0.22
+          ],
+          "scale": 1.04,
+          "start_delay_sec": 15.4,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M02",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "Burgundy",
+          "stem_height_type": "tall",
+          "position_gltf_m": [
+            -0.24,
+            0.0,
+            -0.34
+          ],
+          "scale": 1.14,
+          "start_delay_sec": 16.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M03",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "ChampagneIvory",
+          "stem_height_type": "short",
+          "position_gltf_m": [
+            -0.48,
+            0.0,
+            -0.02
+          ],
+          "scale": 0.94,
+          "start_delay_sec": 16.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M04",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "ChampagneIvory",
+          "stem_height_type": "tall",
+          "position_gltf_m": [
+            0.28,
+            0.0,
+            -0.32
+          ],
+          "scale": 1.1,
+          "start_delay_sec": 15.8,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M05",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "Burgundy",
+          "stem_height_type": "mid",
+          "position_gltf_m": [
+            0.42,
+            0.0,
+            -0.18
+          ],
+          "scale": 1.02,
+          "start_delay_sec": 16.4,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M06",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "DustyBlush",
+          "stem_height_type": "short",
+          "position_gltf_m": [
+            0.52,
+            0.0,
+            0.02
+          ],
+          "scale": 0.9,
+          "start_delay_sec": 17.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M07",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "Burgundy",
+          "stem_height_type": "tall",
+          "position_gltf_m": [
+            -0.62,
+            0.0,
+            -0.24
+          ],
+          "scale": 1.18,
+          "start_delay_sec": 18.2,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M08",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "ChampagneIvory",
+          "stem_height_type": "mid",
+          "position_gltf_m": [
+            -0.78,
+            0.0,
+            -0.04
+          ],
+          "scale": 1.02,
+          "start_delay_sec": 18.7,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M09",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "DustyBlush",
+          "stem_height_type": "short",
+          "position_gltf_m": [
+            -0.66,
+            0.0,
+            0.12
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 19.2,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M10",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "DustyBlush",
+          "stem_height_type": "tall",
+          "position_gltf_m": [
+            0.66,
+            0.0,
+            -0.28
+          ],
+          "scale": 1.16,
+          "start_delay_sec": 18.5,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "StemRose_M11",
+          "layer": 2,
+          "category": "stemmed_peripheral_rose",
+          "colorway": "Burgundy",
+          "stem_height_type": "mid",
+          "position_gltf_m": [
+            0.84,
+            0.0,
+            -0.08
+          ],
+          "scale": 1.06,
+          "start_delay_sec": 19.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "LeafCluster_C01",
+          "layer": 1,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            -0.28,
+            0.004,
+            0.1
+          ],
+          "scale": 1.05,
+          "start_delay_sec": 12.2,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_C02",
+          "layer": 1,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            0.29,
+            0.004,
+            0.09
+          ],
+          "scale": 1.02,
+          "start_delay_sec": 12.6,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_M01",
+          "layer": 2,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            -0.54,
+            0.004,
+            -0.14
+          ],
+          "scale": 1.18,
+          "start_delay_sec": 15.8,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_M02",
+          "layer": 2,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            0.56,
+            0.004,
+            -0.12
+          ],
+          "scale": 1.16,
+          "start_delay_sec": 16.2,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_M03",
+          "layer": 2,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            -0.86,
+            0.004,
+            -0.16
+          ],
+          "scale": 1.24,
+          "start_delay_sec": 18.4,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "LeafCluster_M04",
+          "layer": 2,
+          "category": "unfolding_leaf_cluster",
+          "position_gltf_m": [
+            0.88,
+            0.004,
+            -0.18
+          ],
+          "scale": 1.22,
+          "start_delay_sec": 18.8,
+          "playback": "unfold_then_sway"
+        },
+        {
+          "id": "GoldBranch_01",
+          "layer": 2,
+          "category": "sequential_gold_branch",
+          "position_gltf_m": [
+            -0.34,
+            0.0,
+            -0.3
+          ],
+          "scale": 1.15,
+          "start_delay_sec": 16.2,
+          "playback": "sequential_reveal_then_sway"
+        },
+        {
+          "id": "GoldBranch_02",
+          "layer": 2,
+          "category": "sequential_gold_branch",
+          "position_gltf_m": [
+            0.36,
+            0.0,
+            -0.32
+          ],
+          "scale": 1.12,
+          "start_delay_sec": 16.8,
+          "playback": "sequential_reveal_then_sway"
+        },
+        {
+          "id": "GoldBranch_03",
+          "layer": 2,
+          "category": "sequential_gold_branch",
+          "position_gltf_m": [
+            -0.74,
+            0.0,
+            -0.38
+          ],
+          "scale": 1.32,
+          "start_delay_sec": 18.6,
+          "playback": "sequential_reveal_then_sway"
+        },
+        {
+          "id": "GoldBranch_04",
+          "layer": 2,
+          "category": "sequential_gold_branch",
+          "position_gltf_m": [
+            0.78,
+            0.0,
+            -0.36
+          ],
+          "scale": 1.28,
+          "start_delay_sec": 19.1,
+          "playback": "sequential_reveal_then_sway"
+        },
+        {
+          "id": "Bot_Blossom_01",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "BlossomCluster",
+          "glb_asset": "Exports/GLB/Botanical_BlossomCluster_Sway.glb",
+          "position_gltf_m": [
+            -0.25,
+            0.0,
+            0.15
+          ],
+          "scale": 0.92,
+          "start_delay_sec": 13.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_Blossom_02",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "BlossomCluster",
+          "glb_asset": "Exports/GLB/Botanical_BlossomCluster_Sway.glb",
+          "position_gltf_m": [
+            0.27,
+            0.0,
+            0.14
+          ],
+          "scale": 0.9,
+          "start_delay_sec": 14.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_GoldSp_01",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "GoldSprig",
+          "glb_asset": "Exports/GLB/Botanical_GoldSprig_Sway.glb",
+          "position_gltf_m": [
+            -0.38,
+            0.0,
+            -0.04
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 14.8,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_GoldSp_02",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "GoldSprig",
+          "glb_asset": "Exports/GLB/Botanical_GoldSprig_Sway.glb",
+          "position_gltf_m": [
+            0.4,
+            0.0,
+            -0.06
+          ],
+          "scale": 1.06,
+          "start_delay_sec": 15.2,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_LeafA_01",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "LeafStemA",
+          "glb_asset": "Exports/GLB/Botanical_LeafStemA_Sway.glb",
+          "position_gltf_m": [
+            -0.18,
+            0.0,
+            -0.26
+          ],
+          "scale": 1.12,
+          "start_delay_sec": 15.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_LeafA_02",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "LeafStemA",
+          "glb_asset": "Exports/GLB/Botanical_LeafStemA_Sway.glb",
+          "position_gltf_m": [
+            0.2,
+            0.0,
+            -0.28
+          ],
+          "scale": 1.1,
+          "start_delay_sec": 16.0,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_Blossom_03",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "BlossomCluster",
+          "glb_asset": "Exports/GLB/Botanical_BlossomCluster_Sway.glb",
+          "position_gltf_m": [
+            -0.58,
+            0.0,
+            0.06
+          ],
+          "scale": 1.04,
+          "start_delay_sec": 18.3,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_Blossom_04",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "BlossomCluster",
+          "glb_asset": "Exports/GLB/Botanical_BlossomCluster_Sway.glb",
+          "position_gltf_m": [
+            0.62,
+            0.0,
+            0.05
+          ],
+          "scale": 1.02,
+          "start_delay_sec": 18.7,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_LeafB_01",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "LeafStemB",
+          "glb_asset": "Exports/GLB/Botanical_LeafStemB_Sway.glb",
+          "position_gltf_m": [
+            -0.52,
+            0.0,
+            -0.36
+          ],
+          "scale": 1.25,
+          "start_delay_sec": 18.9,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Bot_LeafB_02",
+          "layer": 2,
+          "category": "botanical",
+          "variant": "LeafStemB",
+          "glb_asset": "Exports/GLB/Botanical_LeafStemB_Sway.glb",
+          "position_gltf_m": [
+            0.54,
+            0.0,
+            -0.38
+          ],
+          "scale": 1.24,
+          "start_delay_sec": 19.3,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Butterfly_02",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Graceful",
+          "seed": 811,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Graceful_V2.glb",
+          "orbit_center_gltf_m": [
+            -0.25,
+            0.72,
+            -0.18
+          ],
+          "start_delay_sec": 18.4,
+          "playback": "loop"
+        },
+        {
+          "id": "Butterfly_03",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Curious",
+          "seed": 822,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Curious_V2.glb",
+          "orbit_center_gltf_m": [
+            0.3,
+            0.84,
+            -0.14
+          ],
+          "start_delay_sec": 19.4,
+          "playback": "loop"
+        },
+        {
+          "id": "Butterfly_04",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Graceful",
+          "seed": 833,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Graceful_V2.glb",
+          "orbit_center_gltf_m": [
+            0.02,
+            0.68,
+            -0.26
+          ],
+          "start_delay_sec": 20.4,
+          "playback": "loop"
+        },
+        {
+          "id": "Butterfly_05",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Curious",
+          "seed": 844,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Curious_V2.glb",
+          "orbit_center_gltf_m": [
+            -0.42,
+            1.04,
+            -0.3
+          ],
+          "start_delay_sec": 21.2,
+          "playback": "loop"
+        },
+        {
+          "id": "Butterfly_06",
+          "layer": 3,
+          "category": "procedural_butterfly",
+          "flight_style": "Energetic",
+          "seed": 855,
+          "glb_asset": "Exports/GLB/Butterfly_Flight_Energetic_V2.glb",
+          "orbit_center_gltf_m": [
+            0.44,
+            0.96,
+            -0.24
+          ],
+          "start_delay_sec": 22.0,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_01",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "ChampagneGold",
+          "glb_asset": "Exports/GLB/Heart_ChampagneGold_Float.glb",
+          "position_gltf_m": [
+            -0.52,
+            0.52,
+            -0.16
+          ],
+          "scale": 1.04,
+          "start_delay_sec": 18.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_02",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Heart_Burgundy_Float.glb",
+          "position_gltf_m": [
+            0.56,
+            0.58,
+            -0.18
+          ],
+          "scale": 1.14,
+          "start_delay_sec": 19.3,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_03",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Heart_DustyBlush_Float.glb",
+          "position_gltf_m": [
+            -0.3,
+            0.78,
+            -0.42
+          ],
+          "scale": 0.84,
+          "start_delay_sec": 19.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_04",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "ChampagneGold",
+          "glb_asset": "Exports/GLB/Heart_ChampagneGold_Float.glb",
+          "position_gltf_m": [
+            0.32,
+            0.82,
+            -0.44
+          ],
+          "scale": 0.92,
+          "start_delay_sec": 20.3,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_05",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Heart_Burgundy_Float.glb",
+          "position_gltf_m": [
+            -0.92,
+            0.68,
+            -0.24
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 20.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_06",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Heart_DustyBlush_Float.glb",
+          "position_gltf_m": [
+            0.96,
+            0.72,
+            -0.28
+          ],
+          "scale": 1.1,
+          "start_delay_sec": 21.3,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_07",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "ChampagneGold",
+          "glb_asset": "Exports/GLB/Heart_ChampagneGold_Float.glb",
+          "position_gltf_m": [
+            -1.42,
+            0.98,
+            -0.36
+          ],
+          "scale": 1.32,
+          "start_delay_sec": 21.6,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_08",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/Heart_Burgundy_Float.glb",
+          "position_gltf_m": [
+            1.46,
+            1.04,
+            -0.4
+          ],
+          "scale": 1.28,
+          "start_delay_sec": 22.0,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_09",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/Heart_DustyBlush_Float.glb",
+          "position_gltf_m": [
+            -0.78,
+            1.24,
+            -0.72
+          ],
+          "scale": 0.98,
+          "start_delay_sec": 22.4,
+          "playback": "loop"
+        },
+        {
+          "id": "Heart_10",
+          "layer": 3,
+          "category": "heart",
+          "colorway": "ChampagneGold",
+          "glb_asset": "Exports/GLB/Heart_ChampagneGold_Float.glb",
+          "position_gltf_m": [
+            0.82,
+            1.18,
+            -0.68
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 22.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_01",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            0.79,
+            0.28,
+            0.027
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 19.0,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_02",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            1.175,
+            0.994,
+            -0.194
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 19.45,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_03",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            1.549,
+            0.586,
+            0.084
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 19.9,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_04",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            1.793,
+            1.3,
+            -0.591
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 20.35,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_05",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            0.723,
+            0.892,
+            -0.32
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 20.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_06",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            1.125,
+            0.484,
+            -0.334
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 21.25,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_07",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            0.914,
+            1.198,
+            -0.933
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 21.7,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_08",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            1.42,
+            0.79,
+            -0.974
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 22.15,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_09",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            0.507,
+            0.382,
+            -0.5
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 22.6,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_10",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            0.196,
+            1.096,
+            -0.864
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 19.0,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_11",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            0.732,
+            0.688,
+            -1.009
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 19.45,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_12",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            0.139,
+            0.28,
+            -1.382
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 19.9,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_13",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            -0.159,
+            0.994,
+            -0.609
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 20.35,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_14",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            0.087,
+            0.586,
+            -0.873
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 20.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_15",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            -0.78,
+            1.3,
+            -0.991
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 21.25,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_16",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            -0.938,
+            0.892,
+            -1.224
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 21.7,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_17",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            -0.339,
+            0.484,
+            -0.57
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 22.15,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_18",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            -1.027,
+            1.198,
+            -0.479
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 22.6,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_19",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            -1.126,
+            0.79,
+            -0.811
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 19.0,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_20",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            -1.657,
+            0.382,
+            -0.766
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 19.45,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_21",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            -0.803,
+            1.096,
+            -0.132
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 19.9,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_22",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "Burgundy",
+          "glb_asset": "Exports/GLB/RosePetal_Burgundy_Drift.glb",
+          "position_gltf_m": [
+            -1.084,
+            0.688,
+            -0.404
+          ],
+          "scale": 0.86,
+          "start_delay_sec": 20.35,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_23",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "DustyBlush",
+          "glb_asset": "Exports/GLB/RosePetal_DustyBlush_Drift.glb",
+          "position_gltf_m": [
+            -1.566,
+            0.28,
+            -0.022
+          ],
+          "scale": 1.03,
+          "start_delay_sec": 20.8,
+          "playback": "loop"
+        },
+        {
+          "id": "Petal_24",
+          "layer": 3,
+          "category": "petal",
+          "colorway": "ChampagneIvory",
+          "glb_asset": "Exports/GLB/RosePetal_ChampagneIvory_Drift.glb",
+          "position_gltf_m": [
+            -1.89,
+            0.994,
+            0.239
+          ],
+          "scale": 1.2,
+          "start_delay_sec": 21.25,
+          "playback": "loop"
+        },
+        {
+          "id": "Card25D_Rear_01",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageA",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            1.185,
+            0.0,
+            -0.556
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 19.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_02",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_GoldSprig",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            1.483,
+            0.0,
+            -0.996
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 20.15,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_03",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageB",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            0.876,
+            0.14,
+            -0.926
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 20.7,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_04",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_IvoryBlossoms",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            0.923,
+            0.0,
+            -1.427
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 21.25,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_05",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageA",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            0.406,
+            0.0,
+            -1.155
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 21.8,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_06",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_GoldSprig",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            0.193,
+            0.14,
+            -1.627
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 22.35,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_07",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageB",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -0.137,
+            0.0,
+            -1.204
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 19.6,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_08",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_IvoryBlossoms",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -0.571,
+            0.0,
+            -1.56
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 20.15,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_09",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageA",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -0.656,
+            0.14,
+            -1.061
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 20.7,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_10",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_GoldSprig",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -1.231,
+            0.0,
+            -1.237
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 21.25,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_11",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_SageFoliageB",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -1.055,
+            0.0,
+            -0.754
+          ],
+          "scale": 1.08,
+          "start_delay_sec": 21.8,
+          "playback": "grow_then_sway"
+        },
+        {
+          "id": "Card25D_Rear_12",
+          "layer": 3,
+          "category": "decorative_25d_secondary",
+          "tile": "Card25D_IvoryBlossoms",
+          "glb_asset": "Exports/GLB/Decorative_25D_Pack_Sway.glb",
+          "position_gltf_m": [
+            -1.667,
+            0.14,
+            -0.717
+          ],
+          "scale": 1.42,
+          "start_delay_sec": 22.35,
+          "playback": "grow_then_sway"
+        }
+      ]
+    }
+  }
+}

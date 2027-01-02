@@ -175,9 +175,16 @@ export function compactClipsForUsdz(
       const times: number[] = [];
       const values: number[] = [];
       let lastFrame = -1;
-      for (const idx of keep) {
+      for (let k = 0; k < keep.length; k++) {
+        const idx = keep[k];
         const frame = Math.round(track.times[idx] * snapFps);
-        if (frame <= lastFrame) continue;
+        if (frame <= lastFrame) {
+          if (k === keep.length - 1 && values.length >= stride) {
+            const base = values.length - stride;
+            for (let j = 0; j < stride; j++) values[base + j] = track.values[idx * stride + j];
+          }
+          continue;
+        }
         lastFrame = frame;
         times.push(frame / snapFps);
         for (let j = 0; j < stride; j++) values.push(track.values[idx * stride + j]);

@@ -201,6 +201,20 @@ test('compactClipsForUsdz keeps Float64 timestamps so USDZExporter writes exact 
   assert.equal((compacted.tracks[0].times[1] * 30).toPrecision(7), '994.0000');
 });
 
+test('compactClipsForUsdz preserves final pose when final step sample snaps to the same frame as the previous hold', () => {
+  const stepTrack = new THREE.VectorKeyframeTrack(
+    'Card.position',
+    [0, 0.04],
+    [0, 0, 0, 0, 1, 0],
+    THREE.InterpolateDiscrete,
+  );
+  const clip = new THREE.AnimationClip('Step', 0.04, [stepTrack]);
+  const [compacted] = compactClipsForUsdz([clip], { snapFps: 30, motionFps: 15 });
+  assert.equal(compacted.tracks.length, 1);
+  const out = compacted.tracks[0];
+  assert.equal(out.values[out.values.length - 2], 1, 'Final Y pose must not be overwritten by the earlier hold sample');
+});
+
 test('inspectUsdaText accurately counts exported timeSamples blocks, authored keys, timing metadata, and nested Scene prims', () => {
   const sampleUsda = `#usda 1.0
 (

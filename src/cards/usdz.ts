@@ -224,22 +224,79 @@ export async function exportAnimatedUsdz(
   });
   const normalizedClips = normalizeClipsForUsdz(clips, fps);
   const exporter = new USDZExporter();
-  const arrayBuffer = await exporter.parseAsync(root, {
-    ar: {
-      anchoring: { type: 'plane' },
-      planeAnchoring: { alignment: 'horizontal' },
-    },
-    includeAnchoringProperties: true,
-    onlyVisible: true,
-    quickLookCompatible: true,
-    maxTextureSize: 1024,
-    animations: normalizedClips,
-    animationFrameRate: fps,
-  });
+  // GLTFLoader names the root Group "Scene", which causes USDZExporter to nest a duplicate
+  // `def Xform "Scene"` inside `/Root/Scenes/Scene` (Quick Look's sceneLibrary root).
+  const prevName = root.name;
+  const needsRootRename = !('isScene' in root && root.isScene) && prevName === 'Scene';
+  if (needsRootRename) root.name = 'CardSceneRoot';
+  let arrayBuffer: Uint8Array<ArrayBuffer>;
+  try {
+    arrayBuffer = await exporter.parseAsync(root, {
+      ar: {
+        anchoring: { type: 'plane' },
+        planeAnchoring: { alignment: 'horizontal' },
+      },
+      includeAnchoringProperties: true,
+      onlyVisible: true,
+      quickLookCompatible: true,
+      maxTextureSize: 1024,
+      animations: normalizedClips,
+      animationFrameRate: fps,
+    });
+  } finally {
+    if (needsRootRename) root.name = prevName;
+  }
   const blob = new Blob([arrayBuffer], { type: 'model/vnd.usdz+zip' });
   const blobUrl = URL.createObjectURL(blob);
   const ms = Math.round(performance.now() - started);
   return { blob, blobUrl, bytes: blob.size, ms };
+}
+
+export interface UsdaInspection {
+  usdaBytes: number;
+  timeSampleBlocks: number;
+  authoredSamples: number;
+  startTimeCode: number | null;
+  endTimeCode: number | null;
+  fps: number | null;
+  hasNestedScene: boolean;
+}
+
+/** Parses actual exported `model.usda` text for ground-truth USDZ animation diagnostics. */
+export function inspectUsdaText(usda: string): UsdaInspection {
+  let timeSampleBlocks = 0;
+  let authoredSamples = 0;
+  let inBlock = false;
+  let sceneDefCount = 0;
+  for (const rawLine of usda.split('\n')) {
+    const line = rawLine.trim();
+    if (/^def\s+Xform\s+"Scene"/.test(line)) sceneDefCount++;
+    if (line.includes('.timeSamples = {')) {
+      timeSampleBlocks++;
+      inBlock = true;
+      continue;
+    }
+    if (inBlock) {
+      if (line === '}') {
+        inBlock = false;
+      } else if (line.length > 0) {
+        authoredSamples++;
+      }
+    }
+  }
+  const num = (re: RegExp): number | null => {
+    const m = usda.match(re);
+    return m ? Number(m[1]) : null;
+  };
+  return {
+    usdaBytes: new TextEncoder().encode(usda).byteLength,
+    timeSampleBlocks,
+    authoredSamples,
+    startTimeCode: num(/startTimeCode\s*=\s*([0-9.]+)/),
+    endTimeCode: num(/endTimeCode\s*=\s*([0-9.]+)/),
+    fps: num(/timeCodesPerSecond\s*=\s*([0-9.]+)/),
+    hasNestedScene: sceneDefCount > 1,
+  };
 }
 
 /** Uploads a browser-generated USDZ Blob to `/api/usdz-relay` for HTTPS Quick Look delivery. */

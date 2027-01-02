@@ -145,6 +145,8 @@ if (greeting !== null) {
   void import('./cards/spike').then((m) => mountWithLifecycle(() => m.showCardSpike(app)));
 } else if (params.has('ios-diag')) {
   void import('./cards/iosDiag').then((m) => mountWithLifecycle(() => m.showIosDiagnostics(app)));
+} else if (params.has('ios-diag2')) {
+  void import('./cards/iosDiag2').then((m) => mountWithLifecycle(() => m.showIosDiagnosticsV2(app)));
 } else if (params.has('create')) {
   void import('./greetings/creator').then((m) => m.showCreator(app));
 } else if (params.has('studio')) {

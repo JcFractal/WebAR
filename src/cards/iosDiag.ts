@@ -9,6 +9,7 @@ import {
   detectQuickLookSupport,
   exportAnimatedUsdz,
   extendClipReadingHold,
+  inspectUsdaText,
   QUICK_LOOK_PIXEL,
   uploadUsdzToHttpsRelay,
   USDZ_HTTPS_RELAY_MAX_BYTES,
@@ -214,9 +215,8 @@ export function showIosDiagnostics(app: HTMLElement): () => void {
         stageBlobUrls.set(stage.id, res.blobUrl);
 
         const files = unzipSync(new Uint8Array(await res.blob.arrayBuffer()));
-        const usdaBytes = files['model.usda']?.byteLength ?? 0;
-        const tracks = clips.reduce((acc, c) => acc + c.tracks.length, 0);
-        const samples = clips.reduce((acc, c) => acc + c.tracks.reduce((a, t) => a + t.times.length, 0), 0);
+        const usdaText = files['model.usda'] ? new TextDecoder().decode(files['model.usda']) : '';
+        const info = inspectUsdaText(usdaText);
 
         blobLink.href = res.blobUrl;
         blobLink.download = filename;
@@ -235,7 +235,7 @@ export function showIosDiagnostics(app: HTMLElement): () => void {
           }
         }
 
-        const summary = `USDZ ${fmtSize(res.bytes)} | model.usda ${fmtSize(usdaBytes)} | ${tracks} tracks | ${samples.toLocaleString()} keys | ${fps} fps | ${Math.round(res.ms)} ms | ${httpsNote}`;
+        const summary = `USDZ ${fmtSize(res.bytes)} | model.usda ${fmtSize(info.usdaBytes)} | ${info.timeSampleBlocks} exported tracks | ${info.authoredSamples.toLocaleString()} authored keys | ${info.startTimeCode ?? 0}..${info.endTimeCode ?? 0}@${info.fps ?? fps}fps | nestedScene:${info.hasNestedScene ? 'YES' : 'no'} | ${Math.round(res.ms)} ms | ${httpsNote}`;
         meta.textContent = summary;
         logEntries[stage.id] = summary;
         prepBtn.textContent = 'Rebuild';

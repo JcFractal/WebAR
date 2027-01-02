@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as THREE from 'three';
 import { inspectScene } from '../src/cards/glb.ts';
-import { compactClipsForUsdz, extendClipReadingHold } from '../src/cards/usdz.ts';
+import { compactClipsForUsdz, extendClipReadingHold, inspectUsdaText } from '../src/cards/usdz.ts';
 import { buildSequencedLoveLetter } from '../src/wishroom/sequencedPlaceholder.ts';
 import { AnimationSequencer } from '../src/wishroom/sequencer.ts';
 import { getTemplate, listTemplates, validateTemplateManifest } from '../src/wishroom/templates/registry.ts';
@@ -199,4 +199,31 @@ test('compactClipsForUsdz keeps Float64 timestamps so USDZExporter writes exact 
   ]);
   const [compacted] = compactClipsForUsdz([clip], { snapFps: 30, motionFps: 15 });
   assert.equal((compacted.tracks[0].times[1] * 30).toPrecision(7), '994.0000');
+});
+
+test('inspectUsdaText accurately counts exported timeSamples blocks, authored keys, timing metadata, and nested Scene prims', () => {
+  const sampleUsda = `#usda 1.0
+(
+  startTimeCode = 0
+  endTimeCode = 120
+  timeCodesPerSecond = 30
+)
+def Xform "Root" {
+  def Xform "Scene" {
+    def Xform "CardSceneRoot" {
+      float3 xformOp:translate.timeSamples = {
+        0: (0, 0, 0),
+        60: (0, 1, 0),
+        120: (0, 0, 0),
+      }
+    }
+  }
+}`;
+  const info = inspectUsdaText(sampleUsda);
+  assert.equal(info.timeSampleBlocks, 1);
+  assert.equal(info.authoredSamples, 3);
+  assert.equal(info.startTimeCode, 0);
+  assert.equal(info.endTimeCode, 120);
+  assert.equal(info.fps, 30);
+  assert.equal(info.hasNestedScene, false);
 });
